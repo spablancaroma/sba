@@ -683,8 +683,21 @@
     }
   }
 
-  function generateTimeOptions(selectedVal) {
+function generateTimeOptions(selectedVal) {
     let options = '<option value="">---</option>';
+    let normalizedVal = String(selectedVal || '').trim();
+    if (normalizedVal.startsWith('翌')) {
+      const m = normalizedVal.replace('翌', '').split(':');
+      if (m.length === 2) {
+        normalizedVal = `${String(parseInt(m[0], 10) + 24).padStart(2, '0')}:${m[1].padStart(2, '0')}`;
+      }
+    } else if (/^\d{1,2}:\d{2}$/.test(normalizedVal)) {
+      const m = normalizedVal.split(':');
+      let h = parseInt(m[0], 10);
+      if (h >= 0 && h < 6) h += 24;
+      normalizedVal = `${String(h).padStart(2, '0')}:${m[1].padStart(2, '0')}`;
+    }
+
     const hours = [
       "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", 
       "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", 
@@ -696,7 +709,7 @@
     ];
     hours.forEach(h => {
       const displayLabel = h.startsWith("2") && parseInt(h.split(":")[0]) >= 24 ? `翌${String(parseInt(h.split(":")[0])-24).padStart(2,'0')}:${h.split(":")[1]}` : h;
-      const isSel = (selectedVal === h || selectedVal === displayLabel) ? 'selected' : '';
+      const isSel = (normalizedVal === h || selectedVal === h || selectedVal === displayLabel) ? 'selected' : '';
       options += `<option value="${h}" ${isSel}>${displayLabel}</option>`;
     });
     return options;
