@@ -1,12 +1,54 @@
-# 検索エンジンおよびAIクローラーのアクセス許可設定
+# 検索エンジンおよびAI検索クローラーのアクセス許可設定
 User-agent: *
 Allow: /
-
-# 管理画面などインデックス不要なページの除外
 Disallow: /admin.html
 Disallow: /accounts.html
 Disallow: /approve.html
 Disallow: /admin/manual.html
 
-# サイトマップの指定
+# AI検索・LLMクローラー（AIO / LLMO対策）
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin.html
+Disallow: /accounts.html
+Disallow: /approve.html
+Disallow: /admin/manual.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin.html
+Disallow: /accounts.html
+Disallow: /approve.html
+Disallow: /admin/manual.html
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin.html
+Disallow: /accounts.html
+Disallow: /approve.html
+Disallow: /admin/manual.html
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin.html
+Disallow: /accounts.html
+Disallow: /approve.html
+Disallow: /admin/manual.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin.html
+Disallow: /accounts.html
+Disallow: /approve.html
+Disallow: /admin/manual.html
+
+User-agent: Applebot-Extended
+Allow: /
+
+# サイトマップおよびLLMs向けナレッジベース
 Sitemap: https://spa-blanc-aroma.com/sitemap.xml
+LLMs-Txt: https://spa-blanc-aroma.com/llms.txt
+LLMs-Full-Txt: https://spa-blanc-aroma.com/llms-full.txt
