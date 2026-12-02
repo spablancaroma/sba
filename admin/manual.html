@@ -5,456 +5,568 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spa Blanc Aroma - セラピスト運営＆施術総合マニュアル</title>
     <style>
-        /* --- 印刷・画面共通設定 --- */
         * {
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
         body {
-            background-color: #555;
+            background-color: #f4f1ec;
             font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
             color: #3b3530;
-            line-height: 1.4;
+            line-height: 1.6;
+            padding: 16px 12px 36px;
         }
 
-        /* --- PDF出力ボタン --- */
-        .print-btn-container {
-            text-align: center;
-            padding: 15px;
-            background-color: #333;
-        }
-        .print-btn {
-            background-color: #b39b7d;
-            color: white;
-            border: none;
-            padding: 10px 24px;
-            font-size: 1rem;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-        }
-        .print-btn:hover {
-            background-color: #9f8668;
-        }
-
-        /* --- A4ページ枠固定（全4ページ構成） --- */
-        .a4-page {
-            background-color: #ffffff;
-            width: 210mm;
-            height: 297mm;
-            margin: 10mm auto;
-            padding: 8mm 12mm 6mm 12mm;
-            box-shadow: 0 0 15px rgba(0,0,0,0.3);
-            page-break-after: always;
-            break-after: page;
+        .manual-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
+            gap: 20px;
         }
 
-        /* --- 表紙ページスタイル --- */
-        .cover-page {
+        /* --- 表紙・ヘッダーカード --- */
+        .cover-card {
             background-color: #f2ece4;
-            padding: 18mm 15mm 14mm 15mm;
+            border: 1px solid #e4dcd1;
+            border-radius: 12px;
+            padding: 28px 20px;
             text-align: center;
-            justify-content: space-between;
+            box-shadow: 0 4px 16px rgba(59, 53, 48, 0.06);
         }
-        .cover-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            flex-grow: 1;
-            width: 100%;
-        }
+
         .cover-logo-img {
-            max-width: 130px;
+            max-width: 112px;
             height: auto;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
+
         .cover-brand {
-            font-size: 1rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
-            letter-spacing: 0.25em;
-            color: #777;
-            margin-bottom: 8px;
-            font-weight: 500;
-        }
-        .cover-title {
-            font-size: 2.1rem;
+            letter-spacing: 0.22em;
+            color: #7a7067;
+            margin-bottom: 6px;
             font-weight: 600;
+        }
+
+        .cover-title {
+            font-size: clamp(1.45rem, 4.5vw, 2.1rem);
+            font-weight: 700;
             color: #3b3530;
-            margin-bottom: 8px;
-            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+            letter-spacing: 0.04em;
+            line-height: 1.3;
         }
+
         .cover-subtitle {
-            font-size: 1rem;
-            color: #666;
-            margin-bottom: 25px;
-            letter-spacing: 0.03em;
+            font-size: 0.92rem;
+            color: #6b625a;
+            margin-bottom: 18px;
         }
+
         .cover-desc {
-            font-size: 0.96rem;
-            color: #444;
+            font-size: 0.95rem;
+            color: #3b3530;
             background-color: #ffffff;
-            padding: 14px 18px;
-            border-radius: 6px;
+            padding: 14px 16px;
+            border-radius: 8px;
             border-left: 4px solid #b39b7d;
             text-align: left;
-            margin-bottom: 20px;
-            line-height: 1.55;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-            width: 100%;
+            margin-bottom: 14px;
+            line-height: 1.65;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
         }
+
         .cover-disclaimer {
             background-color: #fdf4f2;
-            border: 1px solid rgba(200, 107, 90, 0.3);
+            border: 1px solid rgba(200, 107, 90, 0.35);
             border-left: 4px solid #c86b5a;
-            border-radius: 6px;
-            padding: 14px 18px;
+            border-radius: 8px;
+            padding: 14px 16px;
             text-align: left;
-            width: 100%;
         }
+
         .cover-disclaimer-title {
-            font-weight: bold;
+            font-weight: 700;
             color: #c86b5a;
             font-size: 0.92rem;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
+
         .cover-disclaimer-text {
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             color: #3b3530;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
-        /* --- 通常ページのコンテナ --- */
-        .page-body {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            flex-grow: 1;
-            margin: 2px 0;
+        /* --- 共通セクション --- */
+        .section-block {
+            background-color: #ffffff;
+            border: 1px solid #e8e0d5;
+            border-radius: 12px;
+            padding: 18px 16px;
+            box-shadow: 0 3px 12px rgba(59, 53, 48, 0.04);
         }
 
-        /* --- セクション＆ボックス構造 --- */
         .page-header {
-            font-size: 0.98rem;
-            font-weight: bold;
+            font-size: clamp(1.05rem, 3.5vw, 1.25rem);
+            font-weight: 700;
             color: #3b3530;
             border-left: 4px solid #b39b7d;
-            padding-left: 8px;
-            margin-bottom: 3px;
-            letter-spacing: 0.02em;
+            padding-left: 10px;
+            margin-bottom: 12px;
+            line-height: 1.35;
         }
 
         .section-box {
             background-color: #faf8f5;
             border: 1px solid #eee5dc;
-            border-radius: 5px;
-            padding: 6px 10px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            border-radius: 8px;
+            padding: 14px;
+        }
+
+        .section-box + .section-box {
+            margin-top: 12px;
+        }
+
+        .sub-heading {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #3b3530;
+            margin-bottom: 8px;
         }
 
         .manual-list {
             list-style: none;
             padding-left: 0;
         }
+
         .manual-list li {
             position: relative;
-            padding-left: 12px;
-            font-size: 0.82rem;
-            color: #444;
-            margin-bottom: 2px;
-            line-height: 1.38;
+            padding-left: 16px;
+            font-size: 0.92rem;
+            color: #3f3934;
+            margin-bottom: 8px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
         }
+
+        .manual-list li:last-child {
+            margin-bottom: 0;
+        }
+
         .manual-list li::before {
             content: "•";
             position: absolute;
-            left: 0;
+            left: 2px;
+            top: -1px;
             color: #b39b7d;
             font-weight: bold;
-            font-size: 0.95rem;
+            font-size: 1.05rem;
+        }
+
+        .note-highlight {
+            margin-top: 10px;
+            background-color: #fff9f2;
+            border: 1px solid #e7d5be;
+            border-left: 4px solid #b39b7d;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 0.88rem;
+            color: #3b3530;
+            line-height: 1.55;
+        }
+
+        /* --- スマートロック案内 --- */
+        .smart-lock-row {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .smart-lock-img {
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #e6ded5;
+            flex-shrink: 0;
         }
 
         /* --- フローチャート --- */
         .flow-container {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
             background-color: #ffffff;
             border: 1px solid #e6ded5;
-            border-radius: 5px;
-            padding: 6px 4px;
-            margin-bottom: 6px;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 12px;
         }
+
         .flow-step {
-            flex: 1;
             background-color: #f2ece4;
-            border-radius: 4px;
-            padding: 4px 2px;
+            border-radius: 6px;
+            padding: 8px 10px;
             text-align: center;
-            font-size: 0.75rem;
-            font-weight: bold;
+            font-size: 0.86rem;
+            font-weight: 700;
             color: #3b3530;
             border: 1px solid #dcd5cc;
         }
+
         .flow-step span {
             display: block;
-            font-size: 0.65rem;
-            color: #b39b7d;
-            font-weight: normal;
+            font-size: 0.76rem;
+            color: #8c7355;
+            font-weight: 500;
+            margin-top: 2px;
         }
+
         .flow-arrow {
-            font-size: 0.85rem;
+            font-size: 0.95rem;
             color: #b39b7d;
-            padding: 0 3px;
+            text-align: center;
             font-weight: bold;
+            line-height: 1;
         }
 
         /* --- メールSVG表示コンテナ --- */
         .email-view-container {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-top: 4px;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 12px;
         }
+
         .email-card {
             background-color: #ffffff;
             border: 1px solid #e6ded5;
-            border-radius: 4px;
-            padding: 4px;
+            border-radius: 8px;
+            padding: 10px;
             text-align: center;
         }
+
         .email-card-title {
-            font-size: 0.76rem;
-            font-weight: bold;
-            color: #b39b7d;
-            margin-bottom: 3px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #8c7355;
+            margin-bottom: 6px;
+        }
+
+        .email-card svg {
+            width: 100%;
+            max-width: 360px;
+            height: auto;
         }
 
         /* --- コースグリッド --- */
         .course-grid {
-            display: flex;
-            gap: 6px;
-            margin-top: 3px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-top: 10px;
         }
+
         .course-card {
-            flex: 1;
             background-color: #ffffff;
             border: 1px solid #e6ded5;
-            border-radius: 4px;
-            padding: 3px 5px;
+            border-radius: 8px;
+            padding: 10px 12px;
             text-align: center;
         }
+
         .course-title {
-            font-size: 0.8rem;
-            font-weight: bold;
-            color: #b39b7d;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #8c7355;
+            margin-bottom: 2px;
         }
+
         .course-desc {
-            font-size: 0.74rem;
+            font-size: 0.84rem;
             color: #444;
         }
 
-        /* --- スマートロック案内用レイアウト --- */
-        .smart-lock-row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-        .smart-lock-img {
-            width: 48px;
-            height: 48px;
-            object-fit: cover;
-            border-radius: 4px;
-            border: 1px solid #e6ded5;
-            flex-shrink: 0;
-        }
-
-        /* --- 精算手順4列レイアウト（上揃え修正） --- */
-        .settlement-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
-            gap: 6px;
-            margin-top: 4px;
-        }
-        .settlement-card {
-            background-color: #faf8f5;
-            border: 1px solid #eee5dc;
-            border-radius: 5px;
-            padding: 6px 8px;
+        /* --- 施術カード (SVG＋解説) --- */
+        .procedure-list {
             display: flex;
             flex-direction: column;
-            justify-content: flex-start; /* 上揃えに固定 */
+            gap: 12px;
         }
-        .settlement-svg {
+
+        .procedure-card {
+            background-color: #faf8f5;
+            border: 1px solid #eee5dc;
+            border-radius: 10px;
+            padding: 12px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .svg-container {
             background-color: #ffffff;
-            border: 1px solid #e6ded5;
-            border-radius: 4px;
-            padding: 2px;
+            border-radius: 8px;
+            padding: 8px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            height: 95px;
-            margin-bottom: 6px;
+            border: 1px solid #eee5dc;
         }
+
+        .svg-container svg {
+            width: 100%;
+            max-width: 120px;
+            height: 76px;
+            object-fit: contain;
+        }
+
+        .svg-caption {
+            font-size: 0.78rem;
+            color: #666;
+            margin-top: 4px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .proc-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #dcd5cc;
+            padding-bottom: 6px;
+        }
+
+        .proc-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #3b3530;
+        }
+
+        .proc-tag {
+            background-color: #f2ece4;
+            color: #3b3530;
+            font-size: 0.78rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+
+        .proc-steps {
+            font-size: 0.9rem;
+            color: #3f3934;
+            line-height: 1.55;
+        }
+
+        .proc-steps p {
+            margin-bottom: 4px;
+        }
+
+        .proc-steps p:last-child {
+            margin-bottom: 0;
+        }
+
+        .proc-caution {
+            background-color: #fdf4f2;
+            border-left: 3px solid #c86b5a;
+            padding: 6px 10px;
+            font-size: 0.84rem;
+            color: #c86b5a;
+            margin-top: 8px;
+            border-radius: 0 6px 6px 0;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        /* --- 精算手順レイアウト --- */
+        .settlement-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .settlement-card {
+            background-color: #ffffff;
+            border: 1px solid #e6ded5;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .settlement-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #3b3530;
+            border-bottom: 1px dashed #dcd5cc;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .settlement-svg {
+            background-color: #faf8f5;
+            border: 1px solid #eee5dc;
+            border-radius: 6px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 105px;
+            margin-bottom: 10px;
+        }
+
         .settlement-svg svg {
             width: 100%;
             height: 100%;
             object-fit: contain;
         }
-        .settlement-title {
-            font-size: 0.82rem;
-            font-weight: bold;
-            color: #3b3530;
-            border-bottom: 1px dashed #dcd5cc;
-            padding-bottom: 2px;
-            margin-bottom: 6px;
-            text-align: center;
-        }
+
         .settlement-text {
-            font-size: 0.74rem;
-            color: #444;
-            line-height: 1.35;
+            font-size: 0.86rem;
+            color: #3f3934;
+            line-height: 1.55;
         }
 
-        /* --- 施術カード (SVG＋解説) --- */
-        .procedure-card {
-            background-color: #faf8f5;
-            border: 1px solid #eee5dc;
-            border-radius: 5px;
-            padding: 6px 10px;
-            flex-grow: 1;
-            display: grid;
-            grid-template-columns: 120px 1fr;
-            gap: 10px;
-            align-items: center;
-        }
-        .procedure-card + .procedure-card {
-            margin-top: 4px;
-        }
-        .svg-container {
-            background-color: #ffffff;
-            border-radius: 4px;
-            padding: 2px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid #eee5dc;
-            height: 85px;
-        }
-        .svg-container svg {
-            width: 100%;
-            height: 62px;
-            object-fit: contain;
-        }
-        .svg-caption {
-            font-size: 0.7rem;
-            color: #666;
-            margin-top: 2px;
-            text-align: center;
-            font-weight: bold;
-        }
-
-        .proc-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2px;
-            border-bottom: 1px dashed #dcd5cc;
-            padding-bottom: 1px;
-        }
-        .proc-title {
-            font-size: 0.9rem;
-            font-weight: bold;
-            color: #3b3530;
-        }
-        .proc-tag {
-            background-color: #f2ece4;
-            color: #3b3530;
-            font-size: 0.75rem;
-            padding: 1px 4px;
-            border-radius: 3px;
-            font-weight: bold;
-        }
-        .proc-steps {
-            font-size: 0.82rem;
-            color: #444;
-            line-height: 1.38;
-        }
-        .proc-steps p {
-            margin-bottom: 1px;
-        }
-        .proc-caution {
+        /* --- オーナーメッセージ --- */
+        .owner-message-box {
             background-color: #fdf4f2;
-            border-left: 2.5px solid #c86b5a;
-            padding: 1px 5px;
-            font-size: 0.76rem;
-            color: #c86b5a;
-            margin-top: 2px;
-            border-radius: 0 3px 3px 0;
-            font-weight: bold;
+            border: 1px solid rgba(200, 107, 90, 0.35);
+            border-left: 5px solid #c86b5a;
+            border-radius: 8px;
+            padding: 16px;
         }
 
-        /* --- フッター --- */
+        .owner-message-box p {
+            font-size: 0.94rem;
+            color: #3b3530;
+            line-height: 1.7;
+        }
+
         .footer {
             text-align: center;
-            font-size: 0.74rem;
+            font-size: 0.8rem;
             color: #888;
-            border-top: 1px solid #f0ede8;
-            padding-top: 2px;
-            margin-top: 2px;
+            padding-top: 8px;
         }
 
-        /* --- 印刷設定 --- */
-        @media print {
+        /* --- タブレット・PC向けフレキシブル拡張 --- */
+        @media (min-width: 640px) {
             body {
-                background-color: #ffffff !important;
+                padding: 24px 20px 48px;
             }
-            .print-btn-container {
-                display: none !important;
+
+            .cover-card {
+                padding: 36px 32px;
             }
-            .a4-page {
-                margin: 0 !important;
-                box-shadow: none !important;
-                width: 210mm !important;
-                height: 297mm !important;
-                page-break-after: always !important;
-                break-after: page !important;
+
+            .section-block {
+                padding: 22px 24px;
+            }
+
+            .smart-lock-row {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .flow-container {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 4px;
+            }
+
+            .flow-step {
+                flex: 1;
+                padding: 6px 4px;
+                font-size: 0.78rem;
+            }
+
+            .flow-arrow {
+                padding: 0 2px;
+                font-size: 0.9rem;
+            }
+
+            .flow-arrow::before {
+                content: "➔";
+            }
+
+            .flow-arrow {
+                font-size: 0;
+            }
+
+            .flow-arrow::before {
+                font-size: 0.95rem;
+            }
+
+            .email-view-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .course-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .procedure-card {
+                grid-template-columns: 140px 1fr;
+                gap: 16px;
+                padding: 14px 16px;
+            }
+
+            .settlement-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 639px) {
+            .flow-arrow::before {
+                content: "↓";
+            }
+
+            .flow-arrow {
+                font-size: 0;
+            }
+
+            .flow-arrow::before {
+                font-size: 1rem;
+            }
+        }
+
+        @media (min-width: 820px) {
+            .settlement-container {
+                grid-template-columns: repeat(4, 1fr);
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="print-btn-container">
-        <button class="print-btn" onclick="window.print()">🖨️ A4・全4ページでPDF保存 / 印刷する</button>
-    </div>
-
-    <!-- ==========================================
-         【表紙ページ】
-         ========================================== -->
-    <div class="a4-page cover-page">
-        <div class="cover-content">
+    <div class="manual-wrapper">
+        <!-- ==========================================
+             【表紙・概要】
+             ========================================== -->
+        <section class="cover-card">
             <img src="https://spa-blanc-aroma.com/logo.png" alt="Spa Blanc Aroma Logo" class="cover-logo-img">
             <div>
                 <div class="cover-brand">SPA BLANC AROMA</div>
-                <h1 class="cover-title">セラピスト運営 & 施術マニュアル</h1>
-                <p class="cover-subtitle">Therapist Operation & Technique Manual</p>
+                <h1 class="cover-title">セラピスト運営 &amp; 施術マニュアル</h1>
+                <p class="cover-subtitle">Therapist Operation &amp; Technique Manual</p>
             </div>
-            
+
             <div class="cover-desc">
                 サロンの基本運営ルールからWEB予約システム連携、実務推奨標準手順、そして精算・アフターフォローまでを網羅した総合マニュアルです。
             </div>
@@ -465,438 +577,423 @@
                     本サロンとセラピスト様との契約は業務委託契約となります。本マニュアルに掲載されている施術手順および手技内容は品質維持・推奨標準を示すものであり、実際の施術において本手順通りの実施を指示・強制するものではありません。
                 </div>
             </div>
-        </div>
-        
-        <div class="footer" style="border-top: none; width: 100%;">
-            Spa Blanc Aroma All Rights Reserved.
-        </div>
-    </div>
+        </section>
 
-    <!-- ==========================================
-         【1ページ目】 基本運営ルール & WEB予約システム運用
-         ========================================== -->
-    <div class="a4-page">
-        <div class="page-body">
+        <!-- ==========================================
+             【1】 基本運営ルール & WEB予約システム運用
+             ========================================== -->
+        <section class="section-block">
             <!-- 1. シフト・個室 -->
-            <div>
-                <div class="page-header">1. シフト登録 & 個室入室方法</div>
-                <div class="section-box">
-                    <div class="smart-lock-row">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3rDaZOce5oR7yb3SqqDIKuSBtyynK9JvpgnWnbjdQLA&s=10" alt="スマートロック" class="smart-lock-img">
-                        <ul class="manual-list" style="flex-grow: 1;">
-                            <li><b>管理者画面ログイン:</b> サイトメニューの「管理者画面」よりパスワード（blanc2025）でログイン。</li>
-                            <li><b>シフト登録:</b> 出勤日および受付時間枠（例: 10:00〜19:00）を正確に設定し保存をお願いします。</li>
-                            <li><b>個室入室:</b> 個室ドアのスマートキーに暗証番号を入力してご入室ください（オートロック徹底）。</li>
-                        </ul>
-                    </div>
+            <div class="section-box">
+                <h2 class="page-header">1. シフト登録 &amp; 個室入室方法</h2>
+                <div class="smart-lock-row">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3rDaZOce5oR7yb3SqqDIKuSBtyynK9JvpgnWnbjdQLA&s=10" alt="スマートロック" class="smart-lock-img">
+                    <ul class="manual-list" style="flex-grow: 1;">
+                        <li><b>マイページログイン:</b> サイトメニューの「マイページ」より、各セラピストごとのID（セラピスト名）およびPW（任意のPW）でログインしてください。</li>
+                        <li><b>シフト登録:</b> 出勤日および受付時間枠（例: 10:00〜19:00）を正確に設定し保存をお願いします。</li>
+                        <li><b>個室入室:</b> 個室ドアのスマートキーに暗証番号を入力してご入室ください（オートロック徹底）。</li>
+                    </ul>
                 </div>
             </div>
 
             <!-- 2. 予約システム運用＆メール画像 -->
-            <div>
-                <div class="page-header">2. WEB予約対応フロー・時間調整・メールイメージ</div>
-                <div class="section-box">
-                    <!-- フローチャート -->
-                    <div class="flow-container">
-                        <div class="flow-step">① リクエスト<span>メール/店舗通知</span></div>
-                        <div class="flow-arrow">➔</div>
-                        <div class="flow-step">② 管理者画面<span>調整または判定</span></div>
-                        <div class="flow-arrow">➔</div>
-                        <div class="flow-step">③ 承認 / 却下<span>自動確定メール</span></div>
-                        <div class="flow-arrow">➔</div>
-                        <div class="flow-step">④ 施術実施<span>店舗または出張</span></div>
-                        <div class="flow-arrow">➔</div>
-                        <div class="flow-step">⑤ お礼メール<span>ワンクリック送信</span></div>
+            <div class="section-box">
+                <h2 class="page-header">2. WEB予約対応フロー・時間調整・メールイメージ</h2>
+                <!-- フローチャート -->
+                <div class="flow-container">
+                    <div class="flow-step">① リクエスト<span>メール/店舗通知</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-step">② 管理者画面<span>調整または判定</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-step">③ 承認 / 却下<span>自動確定メール</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-step">④ 施術実施<span>店舗または出張</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-step">⑤ お礼メール<span>ワンクリック送信</span></div>
+                </div>
+
+                <ul class="manual-list">
+                    <li><b>リクエスト通知:</b> お客様からリクエストが入ると、スタッフメールに通知が届きます。通知内の<b>「管理者画面（こちら）」</b>リンク（<a href="https://spa-blanc-aroma.com/admin.html" target="_blank" rel="noopener noreferrer" style="color: #8c7355; font-weight: bold; text-decoration: underline;">https://spa-blanc-aroma.com/admin.html</a>）をクリックして調整画面を開きます。</li>
+                    <li><b>承認 / 時間調整 / 却下操作:</b>
+                        <br>・<b>【承認】:</b> 日時・コースを確認し「承認する」を押すと、お客様に<b>【確定】メール</b>が届きGoogleカレンダーへ自動同期されます。
+                        <br>・<b>【時間調整】:</b> カード内の「調整日時」欄にご提案日時（例: <code>2026-11-06 14:00</code>）を入力し「時間調整依頼メールを送信」を押すとお客様に変更依頼メールが飛びます。合意後、その日時を入れたまま「承認する」を押すと新日時で確定されます。
+                        <br>・<b>【却下】:</b> 「却下する」を押すと自動的にお断りメールが送信されます。</li>
+                </ul>
+
+                <!-- メール画面イメージ SVG -->
+                <div class="email-view-container">
+                    <!-- 通知＆承認メールSVG -->
+                    <div class="email-card">
+                        <div class="email-card-title">▼ 予約確定メール（統一デザイン）</div>
+                        <svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid meet">
+                            <rect x="2" y="2" width="196" height="106" fill="#FFF" stroke="#E0DCD5" rx="4"/>
+                            <rect x="2" y="2" width="196" height="24" fill="#F2ECE4" rx="4"/>
+                            <text x="100" y="11" font-size="5" fill="#B39B7D" text-anchor="middle" font-family="Montserrat">RESERVATION CONFIRMED</text>
+                            <text x="100" y="20" font-size="7" fill="#3B3530" text-anchor="middle" font-weight="bold">ご予約が確定いたしました</text>
+                            <text x="10" y="34" font-size="5.5" fill="#333" font-weight="bold">山田 太郎 様</text>
+                            <rect x="10" y="40" width="180" height="42" fill="#FAF8F5" stroke="#EEE5DC" rx="3"/>
+                            <text x="15" y="50" font-size="5" fill="#555">担当セラピスト: <tspan fill="#B39B7D" font-weight="bold">そうた</tspan></text>
+                            <line x1="15" y1="53" x2="185" y2="53" stroke="#F0EDE8"/>
+                            <text x="15" y="62" font-size="5" fill="#555">ご予約日時: 11月6日(金) 14:00～</text>
+                            <line x1="15" y1="65" x2="185" y2="65" stroke="#F0EDE8"/>
+                            <text x="15" y="74" font-size="5" fill="#555">コース: 90分 (12,000円)</text>
+                            <rect x="2" y="90" width="196" height="18" fill="#222" rx="0"/>
+                            <text x="100" y="101" font-size="5" fill="#AAA" text-anchor="middle" font-family="Montserrat">© Spa Blanc Aroma All Rights Reserved.</text>
+                        </svg>
                     </div>
-
-                    <ul class="manual-list">
-                        <li><b>リクエスト通知:</b> お客様からリクエストが入ると、スタッフメールに通知が届きます。通知内の<b>「管理者画面（こちら）」</b>リンク（<a href="https://spa-blanc-aroma.com/admin.html" target="_blank" style="color: #b39b7d; font-weight: bold; text-decoration: underline;">https://spa-blanc-aroma.com/admin.html</a>）をクリックして調整画面を開きます。</li>
-                        <li><b>承認 / 時間調整 / 却下操作:</b>
-                            <br>・<b>【承認】:</b> 日時・コースを確認し「承認する」を押すと、お客様に<b>【確定】メール</b>が届きGoogleカレンダーへ自動同期されます。
-                            <br>・<b>【時間調整】:</b> カード内の「調整日時」欄にご提案日時（例: <code>2026-11-06 14:00</code>）を入力し「時間調整依頼メールを送信」を押すとお客様に変更依頼メールが飛びます。合意後、その日時を入れたまま「承認する」を押すと新日時で確定されます。
-                            <br>・<b>【却下】:</b> 「却下する」を押すと自動的にお断りメールが送信されます。</li>
-                    </ul>
-
-                    <!-- メール画面イメージ SVG -->
-                    <div class="email-view-container">
-                        <!-- 通知＆承認メールSVG -->
-                        <div class="email-card">
-                            <div class="email-card-title">▼ 予約確定メール（統一デザイン）</div>
-                            <svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid meet">
-                                <rect x="2" y="2" width="196" height="106" fill="#FFF" stroke="#E0DCD5" rx="4"/>
-                                <rect x="2" y="2" width="196" height="24" fill="#F2ECE4" rx="4"/>
-                                <text x="100" y="11" font-size="5" fill="#B39B7D" text-anchor="middle" font-family="Montserrat">RESERVATION CONFIRMED</text>
-                                <text x="100" y="20" font-size="7" fill="#3B3530" text-anchor="middle" font-weight="bold">ご予約が確定いたしました</text>
-                                <text x="10" y="34" font-size="5.5" fill="#333" font-weight="bold">山田 太郎 様</text>
-                                <rect x="10" y="40" width="180" height="42" fill="#FAF8F5" stroke="#EEE5DC" rx="3"/>
-                                <text x="15" y="50" font-size="5" fill="#555">担当セラピスト: <tspan fill="#B39B7D" font-weight="bold">そうた</tspan></text>
-                                <line x1="15" y1="53" x2="185" y2="53" stroke="#F0EDE8"/>
-                                <text x="15" y="62" font-size="5" fill="#555">ご予約日時: 11月6日(金) 14:00～</text>
-                                <line x1="15" y1="65" x2="185" y2="65" stroke="#F0EDE8"/>
-                                <text x="15" y="74" font-size="5" fill="#555">コース: 90分 (12,000円)</text>
-                                <rect x="2" y="90" width="196" height="18" fill="#222" rx="0"/>
-                                <text x="100" y="101" font-size="5" fill="#AAA" text-anchor="middle" font-family="Montserrat">© Spa Blanc Aroma All Rights Reserved.</text>
-                            </svg>
-                        </div>
-                        <!-- 却下・時間調整メールSVG -->
-                        <div class="email-card">
-                            <div class="email-card-title">▼ 時間調整・却下通知イメージ</div>
-                            <svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid meet">
-                                <rect x="2" y="2" width="196" height="106" fill="#FFF" stroke="#E0DCD5" rx="4"/>
-                                <rect x="2" y="2" width="196" height="24" fill="#F2ECE4" rx="4"/>
-                                <text x="100" y="11" font-size="5" fill="#B39B7D" text-anchor="middle" font-family="Montserrat">RESERVATION NOTIFICATION</text>
-                                <text x="100" y="20" font-size="7" fill="#3B3530" text-anchor="middle" font-weight="bold">ご予約日時変更のお願い</text>
-                                <text x="10" y="34" font-size="5.5" fill="#333" font-weight="bold">山田 太郎 様</text>
-                                <text x="10" y="44" font-size="4.8" fill="#444">ご希望日時でのご調整が難しいため以下を提案します</text>
-                                <rect x="10" y="50" width="180" height="18" fill="#FAF8F5" stroke="#EEE5DC" rx="3"/>
-                                <text x="15" y="62" font-size="5.5" fill="#B39B7D" font-weight="bold">【ご提案日時】 11月6日(金) 16:00～</text>
-                                <rect x="55" y="74" width="90" height="12" fill="#B39b7d" rx="6"/>
-                                <text x="100" y="82" font-size="5" fill="#FFF" text-anchor="middle" font-weight="bold">管理者画面で調整・承認</text>
-                                <rect x="2" y="90" width="196" height="18" fill="#222" rx="0"/>
-                                <text x="100" y="101" font-size="5" fill="#AAA" text-anchor="middle" font-family="Montserrat">© Spa Blanc Aroma All Rights Reserved.</text>
-                            </svg>
-                        </div>
+                    <!-- 却下・時間調整メールSVG -->
+                    <div class="email-card">
+                        <div class="email-card-title">▼ 時間調整・却下通知イメージ</div>
+                        <svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid meet">
+                            <rect x="2" y="2" width="196" height="106" fill="#FFF" stroke="#E0DCD5" rx="4"/>
+                            <rect x="2" y="2" width="196" height="24" fill="#F2ECE4" rx="4"/>
+                            <text x="100" y="11" font-size="5" fill="#B39B7D" text-anchor="middle" font-family="Montserrat">RESERVATION NOTIFICATION</text>
+                            <text x="100" y="20" font-size="7" fill="#3B3530" text-anchor="middle" font-weight="bold">ご予約日時変更のお願い</text>
+                            <text x="10" y="34" font-size="5.5" fill="#333" font-weight="bold">山田 太郎 様</text>
+                            <text x="10" y="44" font-size="4.8" fill="#444">ご希望日時でのご調整が難しいため以下を提案します</text>
+                            <rect x="10" y="50" width="180" height="18" fill="#FAF8F5" stroke="#EEE5DC" rx="3"/>
+                            <text x="15" y="62" font-size="5.5" fill="#B39B7D" font-weight="bold">【ご提案日時】 11月6日(金) 16:00～</text>
+                            <rect x="55" y="74" width="90" height="12" fill="#B39b7d" rx="6"/>
+                            <text x="100" y="82" font-size="5" fill="#FFF" text-anchor="middle" font-weight="bold">管理者画面で調整・承認</text>
+                            <rect x="2" y="90" width="196" height="18" fill="#222" rx="0"/>
+                            <text x="100" y="101" font-size="5" fill="#AAA" text-anchor="middle" font-family="Montserrat">© Spa Blanc Aroma All Rights Reserved.</text>
+                        </svg>
                     </div>
                 </div>
             </div>
 
             <!-- 3. 入店条件・接客 -->
-            <div>
-                <div class="page-header">3. 入店条件 & カウンセリング・施術フロー</div>
-                <div class="section-box">
-                    <ul class="manual-list">
-                        <li><b>入店条件:</b> 未成年、泥酔者、体調不良者、過度な要求者は即時退店対応をとってください。</li>
-                        <li><b>ドリンク & 演出:</b> ホワイトボードでドリンクをお選びいただき提供。ディフューザーとアレクサBGMで空間演出。</li>
-                    </ul>
-                    <div class="course-grid">
-                        <div class="course-card">
-                            <div class="course-title">60分コース</div>
-                            <div class="course-desc">オイルマッサージのみ</div>
-                        </div>
-                        <div class="course-card">
-                            <div class="course-title">90分コース</div>
-                            <div class="course-desc">指圧 ＋ オイルマッサージ</div>
-                        </div>
-                        <div class="course-card">
-                            <div class="course-title">120分コース</div>
-                            <div class="course-desc">足裏 ＋ 指圧 ＋ オイル</div>
-                        </div>
+            <div class="section-box">
+                <h2 class="page-header">3. 入店条件 &amp; カウンセリング・施術フロー</h2>
+                <ul class="manual-list">
+                    <li><b>入店条件:</b> 未成年、泥酔者、体調不良者、過度な要求者は即時退店対応をとってください。</li>
+                    <li><b>ドリンク &amp; 演出:</b> ホワイトボードでドリンクをお選びいただき提供。ディフューザーとアレクサBGMで空間演出。</li>
+                </ul>
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-title">60分コース</div>
+                        <div class="course-desc">オイルマッサージのみ</div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-title">90分コース</div>
+                        <div class="course-desc">指圧 ＋ オイルマッサージ</div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-title">120分コース</div>
+                        <div class="course-desc">足裏 ＋ 指圧 ＋ オイル</div>
                     </div>
                 </div>
             </div>
 
             <!-- 4. 片付け・禁止事項 -->
-            <div>
-                <div class="page-header">4. 片付け & 禁止事項</div>
-                <div class="section-box">
-                    <ul class="manual-list">
-                        <li><b>片付け:</b> タオル洗濯（洗乾標準）、備品整理、掃除機、ゴミ出しを行い、LINEで報告を送信。</li>
-                        <li><b>禁止事項:</b> 性交厳禁。お客様との連絡先交換・他店への引き抜き行為は固く禁止です。</li>
-                    </ul>
-                </div>
+            <div class="section-box">
+                <h2 class="page-header">4. 片付け &amp; 禁止事項</h2>
+                <ul class="manual-list">
+                    <li><b>片付け:</b> タオル洗濯（洗乾標準）、備品整理、掃除機、ゴミ出しを行い、LINEで報告を送信。</li>
+                    <li><b>禁止事項:</b> 性交厳禁。お客様との連絡先交換・他店への引き抜き行為は固く禁止です。</li>
+                </ul>
             </div>
-        </div>
-        <div class="footer">Spa Blanc Aroma All Rights Reserved. [1/4]</div>
-    </div>
+        </section>
 
-    <!-- ==========================================
-         【2ページ目】 施術技術 ① (下半身・背面フェーズ)
-         ========================================== -->
-    <div class="a4-page">
-        <div class="page-body" style="justify-content: space-between;">
-            <div class="page-header" style="margin-bottom: 2px;">5. 施術技術: 下半身・背面フェーズ</div>
-            
-            <div class="procedure-card">
-                <div class="svg-container">
-                    <svg viewBox="0 0 100 120">
-                        <path d="M 35 110 C 25 110 20 90 20 75 C 20 60 30 50 25 35 C 22 25 30 10 50 10 C 70 10 78 25 75 35 C 70 50 80 60 80 75 C 80 90 75 110 65 110 Z" fill="#D6CEB9" stroke="#7A726B" stroke-width="1.5"/>
-                        <circle cx="28" cy="18" r="5" fill="#D6CEB9" stroke="#7A726B"/>
-                        <circle cx="40" cy="12" r="4.5" fill="#D6CEB9" stroke="#7A726B"/>
-                        <circle cx="52" cy="11" r="4" fill="#D6CEB9" stroke="#7A726B"/>
-                        <circle cx="63" cy="13" r="3.5" fill="#D6CEB9" stroke="#7A726B"/>
-                        <circle cx="72" cy="18" r="3" fill="#D6CEB9" stroke="#7A726B"/>
-                        <path d="M 50 95 L 50 35" stroke="#7A726B" stroke-width="1.5" stroke-dasharray="2,2"/>
-                        <circle cx="50" cy="90" r="3" fill="#A39382"/><circle cx="50" cy="72" r="3" fill="#A39382"/>
-                        <circle cx="50" cy="54" r="3" fill="#A39382"/><circle cx="50" cy="36" r="3" fill="#A39382"/>
-                        <circle cx="28" cy="18" r="8" fill="none" stroke="#C86B5A" stroke-width="1.5" stroke-dasharray="2,1"/>
-                    </svg>
-                    <div class="svg-caption">足裏4点押圧 & 親指骨NG</div>
-                </div>
-                <div class="proc-content">
-                    <div class="proc-header">
-                        <span class="proc-title">1. FOOT CARE (足裏クリーム指圧)</span>
-                        <span class="proc-tag">うつ伏せ / クリーム</span>
-                    </div>
-                    <div class="proc-steps">
-                        <p><b>① クリーム塗布:</b> さくらんぼ大を手になじませ、かかとから指先へ塗布。</p>
-                        <p><b>② 4点指圧:</b> かかとから指に向かって直線状に4箇所を順番に持続圧。</p>
-                        <p><b>③ 親指周り:</b> 指を1本独立させ、親指骨の横3ポイントを圧迫。</p>
-                    </div>
-                    <div class="proc-caution">⚠️ 注意: 親指の骨直上は押圧厳禁。施術後は完全に拭き取ること。</div>
-                </div>
-            </div>
+        <!-- ==========================================
+             【2】 施術技術 ① (下半身フェーズ)
+             ========================================== -->
+        <section class="section-block">
+            <h2 class="page-header">5. 施術技術: 下半身フェーズ</h2>
 
-            <div class="procedure-card">
-                <div class="svg-container">
-                    <svg viewBox="0 0 100 120">
-                        <path d="M 35 115 L 38 80 C 25 60 25 35 35 10 L 65 10 C 75 35 75 60 62 80 L 65 115 Z" fill="#D6CEB9" stroke="#7A726B" stroke-width="1.5"/>
-                        <line x1="50" y1="20" x2="50" y2="75" stroke="#3A3532" stroke-width="2"/>
-                        <line x1="38" y1="20" x2="42" y2="70" stroke="#7A726B" stroke-width="1.5"/>
-                        <line x1="62" y1="20" x2="58" y2="70" stroke="#7A726B" stroke-width="1.5"/>
-                        <ellipse cx="35" cy="18" rx="7" ry="12" fill="none" stroke="#C86B5A" stroke-width="1.5"/>
-                    </svg>
-                    <div class="svg-caption">ふくらはぎ3ライン & 膝内側NG</div>
-                </div>
-                <div class="proc-content">
-                    <div class="proc-header">
-                        <span class="proc-title">2. CALF SHIATSU (ふくらはぎ指圧)</span>
-                        <span class="proc-tag">うつ伏せ / 指圧</span>
+            <div class="procedure-list">
+                <div class="procedure-card">
+                    <div class="svg-container">
+                        <svg viewBox="0 0 100 120">
+                            <path d="M 35 110 C 25 110 20 90 20 75 C 20 60 30 50 25 35 C 22 25 30 10 50 10 C 70 10 78 25 75 35 C 70 50 80 60 80 75 C 80 90 75 110 65 110 Z" fill="#D6CEB9" stroke="#7A726B" stroke-width="1.5"/>
+                            <circle cx="28" cy="18" r="5" fill="#D6CEB9" stroke="#7A726B"/>
+                            <circle cx="40" cy="12" r="4.5" fill="#D6CEB9" stroke="#7A726B"/>
+                            <circle cx="52" cy="11" r="4" fill="#D6CEB9" stroke="#7A726B"/>
+                            <circle cx="63" cy="13" r="3.5" fill="#D6CEB9" stroke="#7A726B"/>
+                            <circle cx="72" cy="18" r="3" fill="#D6CEB9" stroke="#7A726B"/>
+                            <path d="M 50 95 L 50 35" stroke="#7A726B" stroke-width="1.5" stroke-dasharray="2,2"/>
+                            <circle cx="50" cy="90" r="3" fill="#A39382"/><circle cx="50" cy="72" r="3" fill="#A39382"/>
+                            <circle cx="50" cy="54" r="3" fill="#A39382"/><circle cx="50" cy="36" r="3" fill="#A39382"/>
+                            <circle cx="28" cy="18" r="8" fill="none" stroke="#C86B5A" stroke-width="1.5" stroke-dasharray="2,1"/>
+                        </svg>
+                        <div class="svg-caption">足裏4点押圧 &amp; 親指骨NG</div>
                     </div>
-                    <div class="proc-steps">
-                        <p><b>① 順番:</b> 「①中央 ➜ ②内側 ➜ ③外側」の順に膝裏手前までほぐす。</p>
-                        <p><b>② 体圧:</b> 手の力ではなく、上半身の体重 (体圧) を乗せて押し込む。</p>
-                        <p><b>③ 固定:</b> 足首をしっかり固定して圧を安定させる。</p>
-                    </div>
-                    <div class="proc-caution">⚠️ 禁忌: 膝の内側・膝裏は強い指圧禁止。軽擦のみ。</div>
-                </div>
-            </div>
-
-            <div class="procedure-card">
-                <div class="svg-container">
-                    <svg viewBox="0 0 100 120">
-                        <path d="M 25 115 L 35 10 L 65 10 L 75 115 Z" fill="#D6CEB9" stroke="#7A726B" stroke-width="1.5"/>
-                        <line x1="50" y1="20" x2="50" y2="105" stroke="#3A3532" stroke-width="2"/>
-                        <line x1="38" y1="20" x2="32" y2="105" stroke="#7A726B" stroke-width="1.5"/>
-                        <line x1="62" y1="20" x2="68" y2="105" stroke="#7A726B" stroke-width="1.5"/>
-                        <ellipse cx="50" cy="50" rx="9" ry="6" fill="#A39382" opacity="0.8"/>
-                    </svg>
-                    <div class="svg-caption">太ももハムストリングス面圧</div>
-                </div>
-                <div class="proc-content">
-                    <div class="proc-header">
-                        <span class="proc-title">3. THIGH SHIATSU (太もも指圧)</span>
-                        <span class="proc-tag">うつ伏せ / 指圧</span>
-                    </div>
-                    <div class="proc-steps">
-                        <p><b>① 3ライン解し:</b> 「①中央 ➜ ②内側 ➜ ③外側」の順にほぐす。</p>
-                        <p><b>② 掌根の活用:</b> 点ではなく掌根を使って広い面で圧をかける。</p>
-                        <p><b>③ 基本方針:</b> 手のひら全体を密着させ均一な圧をかける。</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="procedure-card">
-                <div class="svg-container">
-                    <svg viewBox="0 0 100 120">
-                        <path d="M 38 115 L 30 70 L 22 10 L 78 10 L 70 70 L 62 115 Z" fill="#D6CEB9" stroke="#7A726B" stroke-width="1.5"/>
-                        <path d="M 50 110 L 50 15" stroke="#3A3532" stroke-width="2.5"/>
-                        <circle cx="28" cy="18" r="6" fill="#A39382" opacity="0.7"/>
-                    </svg>
-                    <div class="svg-caption">ロングストローク & 鼠蹊部</div>
-                </div>
-                <div class="proc-content">
-                    <div class="proc-header">
-                        <span class="proc-title">4. LOWER BODY OIL (下半身オイル流し)</span>
-                        <span class="proc-tag">うつ伏せ / オイル</span>
-                    </div>
-                    <div class="proc-steps">
-                        <p><b>① ロングストローク:</b> 足首から太もも・お尻の下まで一気に引き上げる。</p>
-                        <p><b>② 鼠蹊部アプローチ:</b> 内側施術時は鼠蹊部に触れ、独立させた指先で丁寧に流す。</p>
-                        <p><b>③ 密着:</b> 密着感を維持しリラクゼーションを深める。</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="footer">Spa Blanc Aroma All Rights Reserved. [2/4]</div>
-    </div>
-
-    <!-- ==========================================
-         【3ページ目】 背面・腹部施術 ＆ 精算方法（上揃え対応）
-         ========================================== -->
-    <div class="a4-page">
-        <div class="page-body" style="justify-content: space-between;">
-            <div class="page-header" style="margin-bottom: 2px;">6. 施術技術: 背面・腹部フェーズ ＆ 精算・アフターフォロー</div>
-            
-            <div class="procedure-card" style="padding: 5px 8px;">
-                <div class="svg-container" style="height: 68px;">
-                    <svg viewBox="0 0 100 120">
-                        <path d="M 20 115 L 20 40 L 10 25 L 30 10 L 70 10 L 90 25 L 80 40 L 80 115 Z" fill="#D6CEB9" stroke="#7A726B" stroke-width="1.5"/>
-                        <line x1="42" y1="110" x2="42" y2="20" stroke="#3A3532" stroke-width="2"/>
-                        <line x1="58" y1="110" x2="58" y2="20" stroke="#3A3532" stroke-width="2"/>
-                        <path d="M 25 35 C 25 25 40 25 38 45 Z" fill="#A39382"/>
-                    </svg>
-                    <div class="svg-caption">脊柱両脇ストローク</div>
-                </div>
-                <div class="proc-content">
-                    <div class="proc-header">
-                        <span class="proc-title" style="font-size: 0.85rem;">5. BACK & SHOULDER (背中・肩甲骨)</span>
-                        <span class="proc-tag">うつ伏せ / オイル</span>
-                    </div>
-                    <div class="proc-steps" style="font-size: 0.76rem;">
-                        <p><b>① 直線性流し:</b> 腰から首元・肩口へ脊柱両脇を直線状に滑らせる。</p>
-                        <p><b>② 肩甲骨ストレッチ:</b> 腕を持ち上げ、背中側へ引き出し内縁をほぐす。</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="procedure-card" style="padding: 5px 8px;">
-                <div class="svg-container" style="height: 68px;">
-                    <svg viewBox="0 0 100 120">
-                        <path d="M 15 60 C 15 20 85 20 85 60 C 85 100 15 100 15 60 Z" fill="#D6CEB9" stroke="#7A726B" stroke-width="1.5"/>
-                        <rect x="22" y="45" width="24" height="30" rx="5" fill="#A39382" opacity="0.8"/>
-                        <rect x="54" y="45" width="24" height="30" rx="5" fill="#A39382" opacity="0.8"/>
-                    </svg>
-                    <div class="svg-caption">臀部流し</div>
-                </div>
-                <div class="proc-content">
-                    <div class="proc-header">
-                        <span class="proc-title" style="font-size: 0.85rem;">6. HIP TREATMENT (臀部・お尻オイル)</span>
-                        <span class="proc-tag">四つん場・伏せ</span>
-                    </div>
-                    <div class="proc-steps" style="font-size: 0.76rem;">
-                        <p><b>① 姿勢調整:</b> 体勢を調整してお尻の筋肉を刺激する。</p>
-                        <p><b>② 前腕面の活用:</b> 肘下までオイルを塗り、前腕全体の面を密着させて包み込むように流す。</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="procedure-card" style="padding: 5px 8px;">
-                <div class="svg-container" style="height: 68px;">
-                    <svg viewBox="0 0 100 120">
-                        <ellipse cx="50" cy="60" rx="35" ry="45" fill="#D6CEB9" stroke="#7A726B" stroke-width="1.5"/>
-                        <path d="M 50 25 A 30 30 0 1 1 49 25" fill="none" stroke="#3A3532" stroke-width="2" stroke-dasharray="3,2"/>
-                        <line x1="50" y1="35" x2="50" y2="80" stroke="#C86B5A" stroke-width="2"/>
-                    </svg>
-                    <div class="svg-caption">腹部時計回り</div>
-                </div>
-                <div class="proc-content">
-                    <div class="proc-header">
-                        <span class="proc-title" style="font-size: 0.85rem;">7. ABDOMEN & FINISH (腹部ケア・仕上げ)</span>
-                        <span class="proc-tag">仰向け / オイル</span>
-                    </div>
-                    <div class="proc-steps" style="font-size: 0.76rem;">
-                        <p><b>① 時計回り流し:</b> 仰向けへ誘導し、お腹全体に時計回りに馴染ませる。</p>
-                        <p><b>② 集血イメージ:</b> 下腹部に血液を集めるイメージで上から下へ流す。</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 7. 精算方法 ＆ お礼メールボタン操作（4列上揃えカード） -->
-            <div>
-                <div class="page-header" style="font-size: 0.95rem;">7. セラピスト精算方法 ＆ お礼メール送信フロー</div>
-                <div class="section-box" style="padding: 6px 8px;">
-                    <p style="font-size: 0.75rem; font-weight: bold; color: #3b3530; margin-bottom: 2px;">■ 精算・業務完了フロー (報酬金額 ＋ 店舗分3,000円 ＝ コース金額)</p>
-                    <div class="settlement-container">
-                        <!-- ①縦長茶封筒 -->
-                        <div class="settlement-card">
-                            <div class="settlement-title">① 茶封筒の記入</div>
-                            <div class="settlement-svg">
-                                <svg viewBox="0 0 75 110" preserveAspectRatio="xMidYMid meet">
-                                    <rect x="5" y="5" width="65" height="100" fill="#F4EADB" stroke="#8C7A6B" stroke-width="1.5" rx="2"/>
-                                    <path d="M 5 5 L 37.5 40 L 70 5" fill="none" stroke="#8C7A6B" stroke-width="1.5"/>
-                                    <text x="10" y="52" font-size="6.5" fill="#333" font-weight="bold">そうた 10/31</text>
-                                    <text x="10" y="64" font-size="6.5" fill="#333" font-weight="bold">90分 ¥12.000</text>
-                                    <text x="10" y="76" font-size="5.5" fill="#C86B5A" font-weight="bold">※PayPay</text>
-                                </svg>
-                            </div>
-                            <div class="settlement-text">
-                                • <b>名・日・コース・金額</b>を記入。<br>
-                                (例: そうた 10/31 90分 ¥12,000)
-                            </div>
+                    <div class="proc-content">
+                        <div class="proc-header">
+                            <span class="proc-title">1. FOOT CARE (足裏クリーム指圧)</span>
+                            <span class="proc-tag">うつ伏せ / クリーム</span>
                         </div>
-
-                        <!-- ②領収証 -->
-                        <div class="settlement-card">
-                            <div class="settlement-title">② 領収証の作成</div>
-                            <div class="settlement-svg">
-                                <svg viewBox="0 0 100 75" preserveAspectRatio="xMidYMid meet">
-                                    <rect x="5" y="5" width="90" height="65" fill="#FFF" stroke="#8C7A6B" stroke-width="1.5" rx="1"/>
-                                    <text x="36" y="16" font-size="7.5" fill="#333" font-weight="bold">領 収 証</text>
-                                    <text x="10" y="26" font-size="6" fill="#444">宛名: Spa BlancAroma</text>
-                                    <text x="10" y="35" font-size="6" fill="#444">金額: 9,000円 (90分)</text>
-                                    <text x="50" y="54" font-size="6" fill="#444">松本大暉</text>
-                                    <circle cx="80" cy="51" r="8" fill="none" stroke="#C86B5A" stroke-width="1"/>
-                                    <text x="74" y="53" font-size="5" fill="#C86B5A" font-weight="bold">松本</text>
-                                </svg>
-                            </div>
-                            <div class="settlement-text">
-                                • 宛名: <b>Spa BlancAroma</b><br>
-                                • 金額: <b>コース-3,000円</b><br>
-                                • 発行者: <b>本名 ＋ 印鑑</b>
-                            </div>
+                        <div class="proc-steps">
+                            <p><b>① クリーム塗布:</b> さくらんぼ大を手になじませ、かかとから指先へ塗布。</p>
+                            <p><b>② 4点指圧:</b> かかとから指に向かって直線状に4箇所を順番に持続圧。</p>
+                            <p><b>③ 親指周り:</b> 指を1本独立させ、親指骨の横3ポイントを圧迫。</p>
                         </div>
+                        <div class="proc-caution">⚠️ 注意: 親指の骨直上は押圧厳禁。施術後は完全に拭き取ること。</div>
+                    </div>
+                </div>
 
-                        <!-- ③封入・投函 -->
-                        <div class="settlement-card">
-                            <div class="settlement-title">③ 封入と収納</div>
-                            <div class="settlement-svg">
-                                <svg viewBox="0 0 75 110" preserveAspectRatio="xMidYMid meet">
-                                    <rect x="10" y="5" width="55" height="100" fill="#F4EADB" stroke="#8C7A6B" stroke-width="1.5" rx="2"/>
-                                    <rect x="15" y="40" width="45" height="10" fill="#C86B5A" rx="1"/>
-                                    <text x="20" y="47" font-size="5.5" fill="#FFF" font-weight="bold">封緘シール</text>
-                                    <path d="M 10 80 L 37.5 95 L 65 80" fill="#C86B5A" opacity="0.5"/>
-                                </svg>
-                            </div>
-                            <div class="settlement-text">
-                                • <b>領収証と3,000円</b>を封入。<br>
-                                • <b>封緘シール</b>を貼りかごへ。
-                            </div>
+                <div class="procedure-card">
+                    <div class="svg-container">
+                        <svg viewBox="0 0 100 120">
+                            <path d="M 35 115 L 38 80 C 25 60 25 35 35 10 L 65 10 C 75 35 75 60 62 80 L 65 115 Z" fill="#D6CEB9" stroke="#7A726B" stroke-width="1.5"/>
+                            <line x1="50" y1="20" x2="50" y2="75" stroke="#3A3532" stroke-width="2"/>
+                            <line x1="38" y1="20" x2="42" y2="70" stroke="#7A726B" stroke-width="1.5"/>
+                            <line x1="62" y1="20" x2="58" y2="70" stroke="#7A726B" stroke-width="1.5"/>
+                            <ellipse cx="35" cy="18" rx="7" ry="12" fill="none" stroke="#C86B5A" stroke-width="1.5"/>
+                        </svg>
+                        <div class="svg-caption">ふくらはぎ3ライン &amp; 膝内側NG</div>
+                    </div>
+                    <div class="proc-content">
+                        <div class="proc-header">
+                            <span class="proc-title">2. CALF SHIATSU (ふくらはぎ指圧)</span>
+                            <span class="proc-tag">うつ伏せ / 指圧</span>
                         </div>
+                        <div class="proc-steps">
+                            <p><b>① 順番:</b> 「①中央 ➜ ②内側 ➜ ③外側」の順に膝裏手前までほぐす。</p>
+                            <p><b>② 体圧:</b> 手の力ではなく、上半身の体重 (体圧) を乗せて押し込む。</p>
+                            <p><b>③ 固定:</b> 足首をしっかり固定して圧を安定させる。</p>
+                        </div>
+                        <div class="proc-caution">⚠️ 禁忌: 膝の内側・膝裏は強い指圧禁止。軽擦のみ。</div>
+                    </div>
+                </div>
 
-                        <!-- ④ お礼メール送信ボタン -->
-                        <div class="settlement-card">
-                            <div class="settlement-title">④ お礼メール送信</div>
-                            <div class="settlement-svg">
-                                <svg viewBox="0 0 110 85" preserveAspectRatio="xMidYMid meet">
-                                    <rect x="3" y="3" width="104" height="79" fill="#FFF" stroke="#E0DCD5" rx="4"/>
-                                    <text x="10" y="15" font-size="6" fill="#3B3530" font-weight="bold">予約管理 (管理者画面)</text>
-                                    <rect x="8" y="22" width="94" height="25" fill="#FAF8F5" stroke="#EEE5DC" rx="2"/>
-                                    <text x="12" y="32" font-size="5.5" fill="#333" font-weight="bold">山田太郎 様 (確定)</text>
-                                    <rect x="12" y="37" width="86" height="7" fill="#EAE5DF" rx="1"/>
-                                    <!-- ボタン -->
-                                    <rect x="8" y="52" width="94" height="20" fill="#B39B7D" rx="10"/>
-                                    <text x="55" y="64" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="bold">💌 ご来店お礼メールを送る</text>
-                                </svg>
-                            </div>
-                            <div class="settlement-text">
-                                • 管理者画面の予約管理を開く。<br>
-                                • 対象予約の<b>「💌 ご来店お礼メールを送る」</b>を押して自動送信。
-                            </div>
+                <div class="procedure-card">
+                    <div class="svg-container">
+                        <svg viewBox="0 0 100 120">
+                            <path d="M 25 115 L 35 10 L 65 10 L 75 115 Z" fill="#D6CEB9" stroke="#7A726B" stroke-width="1.5"/>
+                            <line x1="50" y1="20" x2="50" y2="105" stroke="#3A3532" stroke-width="2"/>
+                            <line x1="38" y1="20" x2="32" y2="105" stroke="#7A726B" stroke-width="1.5"/>
+                            <line x1="62" y1="20" x2="68" y2="105" stroke="#7A726B" stroke-width="1.5"/>
+                            <ellipse cx="50" cy="50" rx="9" ry="6" fill="#A39382" opacity="0.8"/>
+                        </svg>
+                        <div class="svg-caption">太ももハムストリングス面圧</div>
+                    </div>
+                    <div class="proc-content">
+                        <div class="proc-header">
+                            <span class="proc-title">3. THIGH SHIATSU (太もも指圧)</span>
+                            <span class="proc-tag">うつ伏せ / 指圧</span>
+                        </div>
+                        <div class="proc-steps">
+                            <p><b>① 3ライン解し:</b> 「①中央 ➜ ②内側 ➜ ③外側」の順にほぐす。</p>
+                            <p><b>② 掌根の活用:</b> 点ではなく掌根を使って広い面で圧をかける。</p>
+                            <p><b>③ 基本方針:</b> 手のひら全体を密着させ均一な圧をかける。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="procedure-card">
+                    <div class="svg-container">
+                        <svg viewBox="0 0 100 120">
+                            <path d="M 38 115 L 30 70 L 22 10 L 78 10 L 70 70 L 62 115 Z" fill="#D6CEB9" stroke="#7A726B" stroke-width="1.5"/>
+                            <path d="M 50 110 L 50 15" stroke="#3A3532" stroke-width="2.5"/>
+                            <circle cx="28" cy="18" r="6" fill="#A39382" opacity="0.7"/>
+                        </svg>
+                        <div class="svg-caption">ロングストローク &amp; 鼠蹊部</div>
+                    </div>
+                    <div class="proc-content">
+                        <div class="proc-header">
+                            <span class="proc-title">4. LOWER BODY OIL (下半身オイル流し)</span>
+                            <span class="proc-tag">うつ伏せ / オイル</span>
+                        </div>
+                        <div class="proc-steps">
+                            <p><b>① ロングストローク:</b> 足首から太もも・お尻の下まで一気に引き上げる。</p>
+                            <p><b>② 鼠蹊部アプローチ:</b> 内側施術時は鼠蹊部に触れ、独立させた指先で丁寧に流す。</p>
+                            <p><b>③ 密着:</b> 密着感を維持しリラクゼーションを深める。</p>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="footer">Spa Blanc Aroma All Rights Reserved. [3/4]</div>
-    </div>
+        </section>
 
-    <!-- ==========================================
-         【4ページ目】 身だしなみ & オーナーからのメッセージ
-         ========================================== -->
-    <div class="a4-page">
-        <div class="page-body" style="justify-content: flex-start; gap: 20px;">
-            <div>
-                <div class="page-header" style="font-size: 1.2rem; margin-bottom: 12px;">8. セラピストの身だしなみ & 衛生基準</div>
-                <div class="section-box" style="padding: 16px 20px;">
-                    <ul class="manual-list" style="font-size: 1rem; line-height: 1.6;">
-                        <li><b>服装・身だしなみ:</b> 清潔感があり、施術しやすく動きやすい服装を着用してください。</li>
-                        <li><b>衛生管理:</b> 爪は短く綺麗に整え、お客様の施術前には必ず手指の洗浄・消毒を徹底してください。</li>
-                        <li><b>スケジュール管理:</b> お客様が遅刻された場合は時間を短縮調整してください。ご自身の遅刻やシフト変更は判明次第、速やかにご報告ください。</li>
-                    </ul>
+        <!-- ==========================================
+             【3】 背面・腹部施術 ＆ 精算方法
+             ========================================== -->
+        <section class="section-block">
+            <h2 class="page-header">6. 施術技術: 背面・腹部フェーズ</h2>
+
+            <div class="procedure-list" style="margin-bottom: 18px;">
+                <div class="procedure-card">
+                    <div class="svg-container">
+                        <svg viewBox="0 0 100 120">
+                            <path d="M 20 115 L 20 40 L 10 25 L 30 10 L 70 10 L 90 25 L 80 40 L 80 115 Z" fill="#D6CEB9" stroke="#7A726B" stroke-width="1.5"/>
+                            <line x1="42" y1="110" x2="42" y2="20" stroke="#3A3532" stroke-width="2"/>
+                            <line x1="58" y1="110" x2="58" y2="20" stroke="#3A3532" stroke-width="2"/>
+                            <path d="M 25 35 C 25 25 40 25 38 45 Z" fill="#A39382"/>
+                        </svg>
+                        <div class="svg-caption">脊柱両脇ストローク</div>
+                    </div>
+                    <div class="proc-content">
+                        <div class="proc-header">
+                            <span class="proc-title">5. BACK &amp; SHOULDER (背中・肩甲骨)</span>
+                            <span class="proc-tag">うつ伏せ / オイル</span>
+                        </div>
+                        <div class="proc-steps">
+                            <p><b>① 直線性流し:</b> 腰から首元・肩口へ脊柱両脇を直線状に滑らせる。</p>
+                            <p><b>② 肩甲骨ストレッチ:</b> 腕を持ち上げ、背中側へ引き出し内縁をほぐす。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="procedure-card">
+                    <div class="svg-container">
+                        <svg viewBox="0 0 100 120">
+                            <path d="M 15 60 C 15 20 85 20 85 60 C 85 100 15 100 15 60 Z" fill="#D6CEB9" stroke="#7A726B" stroke-width="1.5"/>
+                            <rect x="22" y="45" width="24" height="30" rx="5" fill="#A39382" opacity="0.8"/>
+                            <rect x="54" y="45" width="24" height="30" rx="5" fill="#A39382" opacity="0.8"/>
+                        </svg>
+                        <div class="svg-caption">臀部流し</div>
+                    </div>
+                    <div class="proc-content">
+                        <div class="proc-header">
+                            <span class="proc-title">6. HIP TREATMENT (臀部・お尻オイル)</span>
+                            <span class="proc-tag">四つん場・伏せ</span>
+                        </div>
+                        <div class="proc-steps">
+                            <p><b>① 姿勢調整:</b> 体勢を調整してお尻の筋肉を刺激する。</p>
+                            <p><b>② 前腕面の活用:</b> 肘下までオイルを塗り、前腕全体の面を密着させて包み込むように流す。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="procedure-card">
+                    <div class="svg-container">
+                        <svg viewBox="0 0 100 120">
+                            <ellipse cx="50" cy="60" rx="35" ry="45" fill="#D6CEB9" stroke="#7A726B" stroke-width="1.5"/>
+                            <path d="M 50 25 A 30 30 0 1 1 49 25" fill="none" stroke="#3A3532" stroke-width="2" stroke-dasharray="3,2"/>
+                            <line x1="50" y1="35" x2="50" y2="80" stroke="#C86B5A" stroke-width="2"/>
+                        </svg>
+                        <div class="svg-caption">腹部時計回り</div>
+                    </div>
+                    <div class="proc-content">
+                        <div class="proc-header">
+                            <span class="proc-title">7. ABDOMEN &amp; FINISH (腹部ケア・仕上げ)</span>
+                            <span class="proc-tag">仰向け / オイル</span>
+                        </div>
+                        <div class="proc-steps">
+                            <p><b>① 時計回り流し:</b> 仰向けへ誘導し、お腹全体に時計回りに馴染ませる。</p>
+                            <p><b>② 集血イメージ:</b> 下腹部に血液を集めるイメージで上から下へ流す。</p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div>
-                <div class="page-header" style="font-size: 1.2rem; margin-bottom: 12px;">💡 オーナーよりセラピストの皆様へ</div>
-                <div style="background-color: #fdf4f2; border: 1px solid rgba(200, 107, 90, 0.3); border-left: 6px solid #c86b5a; border-radius: 6px; padding: 18px 22px;">
-                    <p style="font-size: 1rem; color: #3b3530; line-height: 1.6;">
+            <!-- 7. 精算方法 ＆ お礼メールボタン操作 -->
+            <div class="section-box">
+                <h2 class="page-header">7. セラピスト精算方法 ＆ お礼メール送信フロー</h2>
+                <p class="sub-heading">■ 精算・業務完了フロー (報酬金額 ＋ 店舗分3,000円 ＝ コース金額)</p>
+                <div class="note-highlight">
+                    <b>【キャッシュレス決済時の精算ルール】</b><br>
+                    キャッシュレス決済で対応した場合は、店舗への入金が<b>翌営業日（次の平日）</b>となるため、セラピストへのPayPay送金（もしくは現金渡し）も基本的に<b>翌営業日対応</b>となります。<br>※例：月▶火、木▶金、金～日▶月<br>
+                    ただし、<b>急を要する場合は店舗立て替えにて報酬をお渡し</b>しますので、その旨を店舗へご連絡ください。
+                </div>
+
+                <div class="settlement-container">
+                    <!-- ①縦長茶封筒 -->
+                    <div class="settlement-card">
+                        <div class="settlement-title">① 茶封筒の記入</div>
+                        <div class="settlement-svg">
+                            <svg viewBox="0 0 75 110" preserveAspectRatio="xMidYMid meet">
+                                <rect x="5" y="5" width="65" height="100" fill="#F4EADB" stroke="#8C7A6B" stroke-width="1.5" rx="2"/>
+                                <path d="M 5 5 L 37.5 40 L 70 5" fill="none" stroke="#8C7A6B" stroke-width="1.5"/>
+                                <text x="10" y="52" font-size="6.5" fill="#333" font-weight="bold">そうた 10/31</text>
+                                <text x="10" y="64" font-size="6.5" fill="#333" font-weight="bold">90分 ¥12.000</text>
+                                <text x="10" y="76" font-size="5.5" fill="#C86B5A" font-weight="bold">※PayPay</text>
+                            </svg>
+                        </div>
+                        <div class="settlement-text">
+                            • <b>名・日・コース・金額</b>を記入。<br>
+                            (例: そうた 10/31 90分 ¥12,000)
+                        </div>
+                    </div>
+
+                    <!-- ②領収証 -->
+                    <div class="settlement-card">
+                        <div class="settlement-title">② 領収証の作成</div>
+                        <div class="settlement-svg">
+                            <svg viewBox="0 0 100 75" preserveAspectRatio="xMidYMid meet">
+                                <rect x="5" y="5" width="90" height="65" fill="#FFF" stroke="#8C7A6B" stroke-width="1.5" rx="1"/>
+                                <text x="36" y="16" font-size="7.5" fill="#333" font-weight="bold">領 収 証</text>
+                                <text x="10" y="26" font-size="6" fill="#444">宛名: Spa BlancAroma</text>
+                                <text x="10" y="35" font-size="6" fill="#444">金額: 9,000円 (90分)</text>
+                                <text x="50" y="54" font-size="6" fill="#444">松本大暉</text>
+                                <circle cx="80" cy="51" r="8" fill="none" stroke="#C86B5A" stroke-width="1"/>
+                                <text x="74" y="53" font-size="5" fill="#C86B5A" font-weight="bold">松本</text>
+                            </svg>
+                        </div>
+                        <div class="settlement-text">
+                            • 宛名: <b>Spa BlancAroma</b><br>
+                            • 金額: <b>コース-3,000円</b><br>
+                            • 発行者: <b>本名 ＋ 印鑑</b>
+                        </div>
+                    </div>
+
+                    <!-- ③封入・投函 -->
+                    <div class="settlement-card">
+                        <div class="settlement-title">③ 封入と収納</div>
+                        <div class="settlement-svg">
+                            <svg viewBox="0 0 75 110" preserveAspectRatio="xMidYMid meet">
+                                <rect x="10" y="5" width="55" height="100" fill="#F4EADB" stroke="#8C7A6B" stroke-width="1.5" rx="2"/>
+                                <rect x="15" y="40" width="45" height="10" fill="#C86B5A" rx="1"/>
+                                <text x="20" y="47" font-size="5.5" fill="#FFF" font-weight="bold">封緘シール</text>
+                                <path d="M 10 80 L 37.5 95 L 65 80" fill="#C86B5A" opacity="0.5"/>
+                            </svg>
+                        </div>
+                        <div class="settlement-text">
+                            • <b>領収証と3,000円</b>を封入。<br>
+                            • <b>封緘シール</b>を貼りかごへ。
+                        </div>
+                    </div>
+
+                    <!-- ④ お礼メール送信ボタン -->
+                    <div class="settlement-card">
+                        <div class="settlement-title">④ お礼メール送信</div>
+                        <div class="settlement-svg">
+                            <svg viewBox="0 0 110 85" preserveAspectRatio="xMidYMid meet">
+                                <rect x="3" y="3" width="104" height="79" fill="#FFF" stroke="#E0DCD5" rx="4"/>
+                                <text x="10" y="15" font-size="6" fill="#3B3530" font-weight="bold">予約管理 (管理者画面)</text>
+                                <rect x="8" y="22" width="94" height="25" fill="#FAF8F5" stroke="#EEE5DC" rx="2"/>
+                                <text x="12" y="32" font-size="5.5" fill="#333" font-weight="bold">山田太郎 様 (確定)</text>
+                                <rect x="12" y="37" width="86" height="7" fill="#EAE5DF" rx="1"/>
+                                <rect x="8" y="52" width="94" height="20" fill="#B39B7D" rx="10"/>
+                                <text x="55" y="64" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="bold">💌 ご来店お礼メールを送る</text>
+                            </svg>
+                        </div>
+                        <div class="settlement-text">
+                            • 管理者画面の予約管理を開く。<br>
+                            • 対象予約の<b>「💌 ご来店お礼メールを送る」</b>を押して自動送信。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             【4】 身だしなみ & オーナーからのメッセージ
+             ========================================== -->
+        <section class="section-block">
+            <div class="section-box">
+                <h2 class="page-header">8. セラピストの身だしなみ &amp; 衛生基準</h2>
+                <ul class="manual-list">
+                    <li><b>服装・身だしなみ:</b> 清潔感があり、施術しやすく動きやすい服装を着用してください。</li>
+                    <li><b>衛生管理:</b> 爪は短く綺麗に整え、お客様の施術前には必ず手指の洗浄・消毒を徹底してください。</li>
+                    <li><b>スケジュール管理:</b> お客様が遅刻された場合は時間を短縮調整してください。ご自身の遅刻やシフト変更は判明次第、速やかにご報告ください。</li>
+                </ul>
+            </div>
+
+            <div class="section-box">
+                <h2 class="page-header">💡 オーナーよりセラピストの皆様へ</h2>
+                <div class="owner-message-box">
+                    <p>
                         健全で安全なサロン運営と、お客様へ最高品質のサービスを提供するため、本ガイドラインの遵守にご協力をお願い申し上げます。<br><br>
                         日々のサロン運営の中で不安な点やトラブルが発生した場合は、いつでも遠慮なくオーナーまでご報告・ご相談ください。共に素晴らしいサロンを作っていきましょう。
                     </p>
                 </div>
             </div>
-        </div>
-        <div class="footer">Spa Blanc Aroma All Rights Reserved. [4/4]</div>
+        </section>
+
+        <footer class="footer">
+            Spa Blanc Aroma All Rights Reserved.
+        </footer>
     </div>
 
 </body>
