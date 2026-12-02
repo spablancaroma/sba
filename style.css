@@ -618,3 +618,31 @@ footer {
     white-space: nowrap;
     text-align: center;
 }
+
+/* コンパクト余白セクション（注意事項・caution等） */
+.section-compact {
+    padding: 45px 20px;
+}
+
+/* 人気コース強調カード */
+.menu-card-featured {
+    border: 2px solid #b39b7d !important;
+    background: #fffdf9 !important;
+    box-shadow: 0 8px 24px rgba(179, 155, 125, 0.14) !important;
+}
+
+/* Threadsボタン用共通スタイル */
+.sns-btn.threads-btn {
+    background: #000000;
+    color: #ffffff;
+    border: 1px solid #333333;
+}
+.sns-btn.threads-btn:hover {
+    background: #222222;
+}
+.threads-icon-img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    display: block;
+}
