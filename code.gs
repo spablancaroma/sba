@@ -402,10 +402,7 @@ function getTodaySchedule() {
 function normalizeDateStr(rawDate) {
   if (!rawDate) return "";
   if (rawDate instanceof Date) {
-    const y = rawDate.getFullYear();
-    const m = String(rawDate.getMonth() + 1).padStart(2, '0');
-    const d = String(rawDate.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
+    return Utilities.formatDate(rawDate, 'Asia/Tokyo', 'yyyy-MM-dd');
   }
   let str = String(rawDate).trim().replace(/\//g, '-');
   if (str.includes('T')) str = str.split('T')[0];
@@ -414,6 +411,32 @@ function normalizeDateStr(rawDate) {
     return `${parts[0]}-${parts[1].padStart(2, '0')}-${parts[2].padStart(2, '0')}`;
   }
   return str;
+}
+
+function parseDateTimeSafe(dtVal) {
+  if (!dtVal) return null;
+  if (dtVal instanceof Date) {
+    return isNaN(dtVal.getTime()) ? null : new Date(dtVal.getTime());
+  }
+  let str = String(dtVal).trim();
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(str)) {
+    // 末尾にZやタイムゾーンオフセットがあるISO文字列はそのままパース
+    if (/[Z+-]\d{2}:?\d{2}$|Z$/.test(str)) {
+      const isoDate = new Date(str);
+      return isNaN(isoDate.getTime()) ? null : isoDate;
+    }
+    str = str.replace('T', ' ').replace(/-/g, '/');
+  } else {
+    str = str.replace(/-/g, '/');
+  }
+  const d = new Date(str);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function formatDateTimeJST(dtVal) {
+  const d = parseDateTimeSafe(dtVal);
+  if (!d) return dtVal ? String(dtVal) : '';
+  return Utilities.formatDate(d, 'Asia/Tokyo', 'yyyy-MM-dd HH:mm');
 }
 
 function clearAllAppInitCache() {
@@ -425,12 +448,13 @@ function clearAllAppInitCache() {
 
 function formatDateTimeForEmail(dt) {
   try {
-    const d = new Date(dt);
+    const d = parseDateTimeSafe(dt) || new Date(dt);
     if (isNaN(d.getTime())) return dt;
     const days = ["日", "月", "火", "水", "木", "金", "土"];
-    const datePart = `${d.getMonth() + 1}月${d.getDate()}日`;
-    const timePart = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-    return `${datePart}(${days[d.getDay()]}) ${timePart}～`;
+    const datePart = Utilities.formatDate(d, 'Asia/Tokyo', 'M月d日');
+    const timePart = Utilities.formatDate(d, 'Asia/Tokyo', 'HH:mm');
+    const dayIdx = Number(Utilities.formatDate(d, 'Asia/Tokyo', 'u')) % 7;
+    return `${datePart}(${days[dayIdx]}) ${timePart}～`;
   } catch(e) {
     return dt;
   }
@@ -778,33 +802,58 @@ function sendTimeAdjustment(id, newDatetime) {
     }
     if (targetRow === -1) return { success: false, message: "該当する予約が見つかりません。" };
 
-    sheet.getRange(targetRow, 4).setValue('時間調整中');
-    if (newDatetime) {
-      sheet.getRange(targetRow, 3).setValue(newDatetime);
+    const start = parseDateTimeSafe(newDatetime);
+    if (!start) {
+      return { success: false, message: "変更ご提案日時の形式が正しくありません。" };
     }
+
+    const formattedJstDt = formatDateTimeJST(start);
+
+    sheet.getRange(targetRow, 4).setValue('時間調整中');
+    sheet.getRange(targetRow, 3).setValue(formattedJstDt);
     clearAllAppInitCache();
 
     const name = resData[5];
     const course = resData[1];
+    const email = resData[4];
+    const tel = resData[6];
+    let eventId = resData[7];
     const therapist = resData[8] || "指名なし";
-    const eventId = resData[7];
+    const outcall = resData[9] || "";
 
-    if (eventId && newDatetime) {
+    const courseMin = parseInt(String(course).replace(/[^0-9]/g, ''), 10) || 60;
+    const end = new Date(start.getTime() + courseMin * 60000);
+    const isOutcall = String(course).startsWith('出張');
+    const adjustingTitle = isOutcall
+      ? `★出張【調整中】${name}様 (${course} / ${therapist})`
+      : `【調整中】${name}様 (${course} / ${therapist})`;
+    const eventLocation = outcall
+      ? outcall
+      : "〒533-0023 大阪市東淀川区東淡路4丁目24-35 JPアパートメント東淀川Ⅶ 102号室";
+
+    const calendar = CalendarApp.getDefaultCalendar();
+    let event = null;
+    if (eventId) {
       try {
-        const event = CalendarApp.getDefaultCalendar().getEventById(eventId);
-        if (event) {
-          const start = new Date(String(newDatetime).replace(/-/g, '/'));
-          const courseMin = parseInt(String(course).replace(/[^0-9]/g, ''), 10) || 60;
-          const end = new Date(start.getTime() + courseMin * 60000);
-          
-          const isOutcall = String(course).startsWith('出張');
-          event.setTitle(isOutcall ? `★出張【調整中】${name}様 (${course} / ${therapist})` : `【調整中】${name}様 (${course} / ${therapist})`);
-          event.setTime(start, end);
-        }
-      } catch(err) {}
+        event = calendar.getEventById(String(eventId).trim());
+      } catch (err) {
+        Logger.log('既存カレンダーイベント取得エラー: ' + err.message);
+      }
     }
 
-    const displayNewDt = formatDateTimeForEmail(newDatetime);
+    if (event) {
+      event.setTitle(adjustingTitle);
+      event.setTime(start, end);
+      event.setLocation(eventLocation);
+    } else {
+      const created = calendar.createEvent(adjustingTitle, start, end, {
+        description: `ID: ${id}\nセラピスト: ${therapist}\nメール: ${email}\n電話: ${tel}\n出張先: ${outcall || 'なし'}`,
+        location: eventLocation
+      });
+      sheet.getRange(targetRow, 8).setValue(created.getId());
+    }
+
+    const displayNewDt = formatDateTimeForEmail(start);
     const now = new Date().getTime();
 
     const htmlBody = `
@@ -856,11 +905,11 @@ function getReservationList() {
         index: i + 1,
         id: row[0],
         course: row[1],
-        datetime: row[2],
+        datetime: formatDateTimeJST(row[2]),
         status: row[3],
         email: row[4],
         name: row[5],
-        tel: row[6],
+        tel: row[6] != null ? String(row[6]) : '',
         eventId: row[7],
         therapist: row[8] || '指名なし',
         outcall: row[9] || ''
@@ -898,9 +947,15 @@ function processApprovalApi(id, newDatetime) {
     let targetDatetime = resData[2];
     if (newDatetime) {
       targetDatetime = newDatetime;
-      sheet.getRange(targetRow, 3).setValue(targetDatetime);
     }
 
+    const start = parseDateTimeSafe(targetDatetime);
+    if (!start) {
+      return { success: false, message: "予約日時の形式が正しくありません。" };
+    }
+
+    const formattedJstDt = formatDateTimeJST(start);
+    sheet.getRange(targetRow, 3).setValue(formattedJstDt);
     sheet.getRange(targetRow, 4).setValue('予約確定');
     clearAllAppInitCache();
 
@@ -915,15 +970,17 @@ function processApprovalApi(id, newDatetime) {
     const isOutcall = String(course).startsWith('出張');
     const eventTitle = isOutcall ? `★出張【確定】${name}様 (${course} / ${therapist})` : `【確定】${name}様 (${course} / ${therapist})`;
     const eventLocation = outcall ? outcall : "〒533-0023 大阪市東淀川区東淡路4丁目24-35 JPアパートメント東淀川Ⅶ 102号室";
-    const start = new Date(String(targetDatetime).replace(/-/g, '/'));
     const courseMin = parseInt(String(course).replace(/[^0-9]/g, ''), 10) || 60;
     const end = new Date(start.getTime() + courseMin * 60000);
 
+    const calendar = CalendarApp.getDefaultCalendar();
     let event = null;
     if (eventId) {
       try {
-        event = CalendarApp.getDefaultCalendar().getEventById(eventId);
-      } catch(err) {}
+        event = calendar.getEventById(String(eventId).trim());
+      } catch(err) {
+        Logger.log('既存カレンダーイベント取得エラー: ' + err.message);
+      }
     }
 
     if (event) {
@@ -932,7 +989,7 @@ function processApprovalApi(id, newDatetime) {
       event.setLocation(eventLocation);
     } else {
       try {
-        const newEvent = CalendarApp.getDefaultCalendar().createEvent(
+        const newEvent = calendar.createEvent(
           eventTitle,
           start,
           end,
@@ -946,7 +1003,7 @@ function processApprovalApi(id, newDatetime) {
       } catch(err) {}
     }
 
-    sendCustomerConfirmation(resData[4], name, targetDatetime, resData[1], therapist, tel, outcall);
+    sendCustomerConfirmation(resData[4], name, start, resData[1], therapist, tel, outcall);
     return { success: true, message: "予約を「承認」し、確定メールを送信しました。" };
   } catch (e) {
     return { success: false, message: "システムエラーが発生しました: " + e.message };
@@ -987,21 +1044,130 @@ function processRejectionApi(id) {
   }
 }
 
+/**
+ * 時刻文字列やDateオブジェクトを「0:00からの経過分数」に変換する（深夜0〜5時台は翌日24〜29時台扱い）
+ */
+function timeToMinutes(val) {
+  if (val == null || val === "") return null;
+  if (val instanceof Date) {
+    const str = Utilities.formatDate(val, 'Asia/Tokyo', 'HH:mm');
+    const p = str.split(':');
+    let h = parseInt(p[0], 10);
+    const m = parseInt(p[1], 10);
+    if (h >= 0 && h < 6) h += 24;
+    return h * 60 + m;
+  }
+  const str = String(val).trim();
+  if (str === "休み" || str === "受付終了" || str === "未定") return null;
+
+  if (str.startsWith("翌")) {
+    const parts = str.replace("翌", "").split(":");
+    if (parts.length >= 2) {
+      return (parseInt(parts[0], 10) + 24) * 60 + parseInt(parts[1], 10);
+    }
+  }
+  const parts = str.split(":");
+  if (parts.length >= 2) {
+    let h = parseInt(parts[0], 10);
+    const m = parseInt(parts[1], 10);
+    if (isNaN(h) || isNaN(m)) return null;
+    if (h >= 0 && h < 6) h += 24;
+    return h * 60 + m;
+  }
+  return null;
+}
+
+/**
+ * 経過分数を "HH:MM" 形式の文字列に変換する
+ */
+function minutesToTimeStr(totalMin) {
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+/**
+ * 予約日時・コース時間が担当セラピストの出勤時間内かつ空き枠内かを検証する
+ */
+function validateReservationTimeRange(therapistName, datetime, course, ssInstance) {
+  const ss = ssInstance || SpreadsheetApp.getActiveSpreadsheet();
+  const start = parseDateTimeSafe(datetime);
+  if (!start) {
+    throw new Error("予約日時の形式が正しくありません。");
+  }
+
+  // 日本時間（Asia/Tokyo）基準で日付・時刻を取得し、深夜0〜5時台は前日営業日の延長枠として判定
+  const jstDateStr = Utilities.formatDate(start, 'Asia/Tokyo', 'yyyy-MM-dd');
+  const jstHour = parseInt(Utilities.formatDate(start, 'Asia/Tokyo', 'H'), 10);
+  const jstMin = parseInt(Utilities.formatDate(start, 'Asia/Tokyo', 'm'), 10);
+
+  const dateParts = jstDateStr.split('-').map(Number);
+  const baseDate = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]);
+  let startMin = jstHour * 60 + jstMin;
+  if (jstHour >= 0 && jstHour < 6) {
+    baseDate.setDate(baseDate.getDate() - 1);
+    startMin += 24 * 60;
+  }
+  const dateStr = normalizeDateStr(baseDate);
+  const courseMin = parseInt(String(course).replace(/[^0-9]/g, ''), 10) || 60;
+  const endMin = startMin + courseMin;
+
+  const candidates = (therapistName && therapistName !== '指名なし')
+    ? [therapistName]
+    : getTherapistList(ss);
+
+  for (let i = 0; i < candidates.length; i++) {
+    const tName = candidates[i];
+    const bizDays = getBusinessDays(tName, ss);
+    const day = bizDays.find(b => b.date === dateStr);
+    if (!day) continue;
+
+    // 出勤開始〜終了時間内に施術全体が収まっているかチェック
+    if (startMin < day.startMin || endMin > day.endMin) {
+      continue;
+    }
+
+    // 既存予約との重複チェック（開始〜終了まで30分刻みで全枠確認）
+    const bookedSet = new Set(getBookedTimes(ss, tName));
+    let hasConflict = false;
+    for (let m = startMin; m < endMin; m += 30) {
+      const slotDate = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate(), Math.floor(m / 60), m % 60);
+      const slotStr = Utilities.formatDate(slotDate, 'Asia/Tokyo', 'yyyy-MM-dd HH:mm');
+      if (bookedSet.has(slotStr)) {
+        hasConflict = true;
+        break;
+      }
+    }
+
+    if (!hasConflict) {
+      return true; // 条件を満たすセラピストが1人以上いればOK
+    }
+  }
+
+  throw new Error("ご選択いただいたコースの終了予定時刻が出勤時間外、または他のご予約と重複しているため受付できません。別の時間またはコースをお選びください。");
+}
+
 function saveReservation(course, datetime, name, email, tel, therapist, outcall, remarks) {
   try {
     if (checkBlacklist(email, tel)) {
       throw new Error("誠に恐れ入りますが、ご指定いただいた情報でのご予約は受け付けておりません。");
     }
 
-    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('予約台帳');
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const therapistName = therapist || '指名なし';
+
+    // ★ 出勤時間外・予約重複のサーバー側最終チェック
+    validateReservationTimeRange(therapistName, datetime, course, ss);
+
+    const sheet = ss.getSheetByName('予約台帳');
     if (!sheet) throw new Error("予約台帳シートが見つかりません");
 
     const id = 'R' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyyMMddHHmmss');
-    const therapistName = therapist || '指名なし';
+    const start = parseDateTimeSafe(datetime) || (datetime instanceof Date ? datetime : new Date(String(datetime).replace(/-/g, '/')));
+    const formattedJstDt = formatDateTimeJST(start);
 
     let eventId = "";
     try {
-      const start = datetime instanceof Date ? datetime : new Date(String(datetime).replace(/-/g, '/'));
       const courseMin = parseInt(String(course).replace(/[^0-9]/g, ''), 10) || 60;
       const end = new Date(start.getTime() + courseMin * 60000);
 
@@ -1014,19 +1180,25 @@ function saveReservation(course, datetime, name, email, tel, therapist, outcall,
         start,
         end,
         {
-          description: `ID: ${id}\nセラピスト: ${therapistName}\nメール: ${email}\n電話: ${tel}\n出張先: ${outcall || 'なし'}\n備考: ${remarks || 'なし'}`,
+          description: `ID: ${id}
+セラピスト: ${therapistName}
+メール: ${email}
+電話: ${tel}
+出張先: ${outcall || 'なし'}
+備考: ${remarks || 'なし'}`,
           location: eventLocation
         }
       );
       eventId = event.getId();
     } catch(e) {}
 
-    sheet.appendRow([id, course + '分', datetime, 'リクエスト中', email, name, tel, eventId, therapistName, outcall || '']);
+    const telStr = tel ? "'" + String(tel).trim() : '';
+    sheet.appendRow([id, course + '分', formattedJstDt, 'リクエスト中', email, name, telStr, eventId, therapistName, outcall || '']);
     clearAllAppInitCache();
 
     try {
-      sendAdminNotification(id, datetime, course, name, email, tel, therapistName, outcall, remarks);
-      sendCustomerRequestReceived(email, name, datetime, course, therapistName, outcall);
+      sendAdminNotification(id, start, course, name, email, tel, therapistName, outcall, remarks);
+      sendCustomerRequestReceived(email, name, start, course, therapistName, outcall);
     } catch(e) {}
 
     return { success: true };
@@ -1037,16 +1209,21 @@ function saveReservation(course, datetime, name, email, tel, therapist, outcall,
 
 function formatTimeString(val) {
   if (val == null || val === "") return "未定";
+  let str = "";
   if (val instanceof Date) {
-    const h = String(val.getHours()).padStart(2, '0');
-    const m = String(val.getMinutes()).padStart(2, '0');
-    return `${h}:${m}`;
+    str = Utilities.formatDate(val, 'Asia/Tokyo', 'HH:mm');
+  } else {
+    str = String(val).trim();
   }
-  let str = String(val).trim();
   if (str === "休み" || str === "受付終了" || str === "未定") return str;
   let parts = str.split(':');
   if (parts.length >= 2) {
-    return parts[0].padStart(2, '0') + ':' + parts[1].padStart(2, '0');
+    let h = parseInt(parts[0], 10);
+    let m = parts[1].padStart(2, '0');
+    if (!isNaN(h)) {
+      if (h >= 0 && h < 6) h += 24;
+      return String(h).padStart(2, '0') + ':' + m;
+    }
   }
   return str || "未定";
 }
@@ -1090,8 +1267,8 @@ function updateDefaultShifts(therapistName, shifts) {
     
     shifts.forEach(item => {
       let row = item.dayIndex + 2;
-      let writeStart = item.isHoliday ? "休み" : item.start;
-      let writeEnd = item.isHoliday ? "休み" : item.end;
+      let writeStart = item.isHoliday ? "休み" : (item.start ? "'" + item.start : "");
+      let writeEnd = item.isHoliday ? "休み" : (item.end ? "'" + item.end : "");
       
       sheet.getRange("H" + row).setValue(writeStart);
       sheet.getRange("I" + row).setValue(writeEnd);
@@ -1138,24 +1315,24 @@ function getBusinessDays(therapistName, ssInstance) {
 
         if (dateStr < todayStr) continue;
 
-        let startVal = row[1];
-        let endVal = row[2];
+        let startMin = timeToMinutes(row[1]);
+        let endMin = timeToMinutes(row[2]);
 
-        if (startVal === "" || endVal === "" || startVal == null || endVal == null || startVal === "休み" || startVal === "受付終了" || startVal === "未定") continue;
-
-        let startStr = formatTimeString(startVal);
-        let endStr = formatTimeString(endVal);
-
-        let startHour = parseInt(startStr.includes(':') ? startStr.split(':')[0] : startStr, 10);
-        let endHour = parseInt(endStr.includes(':') ? endStr.split(':')[0] : endStr, 10);
-
-        if (isNaN(startHour) || isNaN(endHour)) continue;
+        if (startMin === null || endMin === null || endMin <= startMin) continue;
 
         if (!bizDaysMap[dateStr]) {
-          bizDaysMap[dateStr] = { date: dateStr, start: startHour, end: endHour };
+          bizDaysMap[dateStr] = {
+            date: dateStr,
+            start: minutesToTimeStr(startMin),
+            end: minutesToTimeStr(endMin),
+            startMin: startMin,
+            endMin: endMin
+          };
         } else {
-          bizDaysMap[dateStr].start = Math.min(bizDaysMap[dateStr].start, startHour);
-          bizDaysMap[dateStr].end = Math.max(bizDaysMap[dateStr].end, endHour);
+          bizDaysMap[dateStr].startMin = Math.min(bizDaysMap[dateStr].startMin, startMin);
+          bizDaysMap[dateStr].endMin = Math.max(bizDaysMap[dateStr].endMin, endMin);
+          bizDaysMap[dateStr].start = minutesToTimeStr(bizDaysMap[dateStr].startMin);
+          bizDaysMap[dateStr].end = minutesToTimeStr(bizDaysMap[dateStr].endMin);
         }
       }
     });
@@ -1193,8 +1370,8 @@ function getBookedTimes(ssInstance, targetTherapist) {
           }
         }
 
-        let start = (row[2] instanceof Date) ? row[2] : new Date(String(row[2]).replace(/-/g, '/'));
-        if (isNaN(start.getTime())) continue;
+        let start = parseDateTimeSafe(row[2]);
+        if (!start) continue;
         if (start.getTime() < todayTime) continue;
 
         const courseMin = parseInt(courseStr.replace(/[^0-9]/g, ''), 10) || 60;
@@ -1203,12 +1380,7 @@ function getBookedTimes(ssInstance, targetTherapist) {
 
         for (let m = startBlock; m < endBlock; m += 30) {
           const busyTime = new Date(start.getTime() + m * 60000);
-          const y = busyTime.getFullYear();
-          const mm = String(busyTime.getMonth() + 1).padStart(2, '0');
-          const dd = String(busyTime.getDate()).padStart(2, '0');
-          const hh = String(busyTime.getHours()).padStart(2, '0');
-          const min = String(busyTime.getMinutes()).padStart(2, '0');
-          bookedTimes.push(`${y}-${mm}-${dd} ${hh}:${min}`);
+          bookedTimes.push(Utilities.formatDate(busyTime, 'Asia/Tokyo', 'yyyy-MM-dd HH:mm'));
         }
       }
     }
@@ -1219,10 +1391,25 @@ function getBookedTimes(ssInstance, targetTherapist) {
 }
 
 function getTherapistScheduleData(therapist, ssInstance) {
+  const ss = ssInstance || SpreadsheetApp.getActiveSpreadsheet();
   const t = therapist || '指名なし';
+  const bizDays = getBusinessDays(t, ss);
+  const booked = getBookedTimes(ss, t);
+
+  // 「指名なし」時も各セラピストごとの勤務時間・空き状況で精密判定できるようマップを返す
+  const byTherapist = {};
+  const targetList = (t === '指名なし') ? getTherapistList(ss) : [t];
+  targetList.forEach(name => {
+    byTherapist[name] = {
+      bizDays: getBusinessDays(name, ss),
+      booked: getBookedTimes(ss, name)
+    };
+  });
+
   return {
-    bizDays: getBusinessDays(t, ssInstance),
-    booked: getBookedTimes(ssInstance, t)
+    bizDays: bizDays,
+    booked: booked,
+    byTherapist: byTherapist
   };
 }
 
@@ -1364,6 +1551,9 @@ function updateSchedule(therapistName, targetDate, start, end, isHoliday, notes)
     if (isHoliday && start !== "受付終了" && start !== "未定") {
       writeStart = "休み";
       writeEnd = "休み";
+    } else if (start !== "受付終了" && start !== "休み" && start !== "未定") {
+      writeStart = start ? "'" + start : "";
+      writeEnd = end ? "'" + end : "";
     }
 
     if (current && current.exists && current.rowIndex && current.rowIndex > 1) {

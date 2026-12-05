@@ -34,7 +34,7 @@
   <meta name="twitter:image" content="https://spa-blanc-aroma.com/ogp-main.png">
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-  <link rel="stylesheet" href="style.css?v=20261203b">
+  <link rel="stylesheet" href="style.css?v=20261204u">
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -254,644 +254,1093 @@
         margin: 10px auto 0;
       }
     }
+  
+    /* --- V5 Reservation Stepper & Visual Selector --- */
+    .booking-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #f0ede8;
+      position: relative;
+    }
+    .stepper-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+      color: #aaa;
+      font-size: 0.76rem;
+      transition: color 0.3s ease;
+    }
+    .stepper-step::after {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background: #ece7df;
+      z-index: -1;
+      transition: background 0.3s ease;
+    }
+    .stepper-step:last-child::after {
+      display: none;
+    }
+    .stepper-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f5f2ed;
+      border: 1.5px solid #dcd4c8;
+      color: #888;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    .stepper-step.is-active {
+      color: #3b3530;
+      font-weight: 600;
+    }
+    .stepper-step.is-active .stepper-circle {
+      background: #b39b7d;
+      border-color: #b39b7d;
+      color: #fff;
+      box-shadow: 0 0 0 4px rgba(179, 155, 125, 0.18);
+    }
+    .stepper-step.is-done {
+      color: #8c7355;
+    }
+    .stepper-step.is-done .stepper-circle {
+      background: #faf6f0;
+      border-color: #b39b7d;
+      color: #b39b7d;
+    }
+    .stepper-step.is-done::after {
+      background: #b39b7d;
+    }
+
+    /* ビジュアルセラピスト選択カード */
+    .therapist-visual-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 14px;
+      margin: 16px 0 22px;
+    }
+    .t-choice-card {
+      background: #fff;
+      border: 1.5px solid #e6dfd5;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      text-align: left;
+    }
+    .t-choice-card:hover {
+      border-color: #b39b7d;
+      background: #fdfbf8;
+      transform: translateY(-2px);
+    }
+    .t-choice-card.is-selected {
+      border-color: #b39b7d;
+      background: #faf6ef;
+      box-shadow: 0 6px 16px rgba(179, 155, 125, 0.16);
+    }
+    .t-choice-avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #f5f2ed;
+    }
+    .t-choice-info {
+      flex: 1;
+    }
+    .t-choice-name {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #3b3530;
+      margin-bottom: 3px;
+    }
+    .t-choice-sub {
+      font-size: 0.78rem;
+      color: #777;
+      line-height: 1.45;
+    }
+    .t-choice-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid #d5cdc0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .t-choice-card.is-selected .t-choice-check {
+      background: #b39b7d;
+      border-color: #b39b7d;
+      color: #fff;
+    }
+
+    /* 時間枠凡例 */
+    .slot-legend {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      font-size: 0.8rem;
+      color: #666;
+      margin-bottom: 12px;
+    }
+    .slot-legend-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .slot-box-ok {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid #b39b7d;
+      background: #fff;
+      display: inline-block;
+    }
+    .slot-box-ng {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid #eee;
+      background: #f8f6f2;
+      display: inline-block;
+    }
+    .price-estimate-pill {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #fff;
+      border: 1px solid #e5dccf;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+    .price-estimate-val {
+      font-family: 'Montserrat', 'Shippori Mincho', sans-serif;
+      font-weight: 600;
+      color: #9c8263;
+      font-size: 1.02rem;
+    }
   </style>
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "ホーム",
-          "item": "https://spa-blanc-aroma.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "ご予約・空き状況確認",
-          "item": "https://spa-blanc-aroma.com/reservation.html"
-        }
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "url": "https://spa-blanc-aroma.com/reservation.html",
-      "name": "ご予約・空き状況確認 - Spa Blanc Aroma",
-      "isPartOf": {
-        "@id": "https://spa-blanc-aroma.com/#website"
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "ホーム",
+            "item": "https://spa-blanc-aroma.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "ご予約・空き状況確認",
+            "item": "https://spa-blanc-aroma.com/reservation.html"
+          }
+        ]
       },
-      "potentialAction": {
-        "@type": "ReserveAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://spa-blanc-aroma.com/reservation.html",
-          "actionPlatform": [
-            "http://schema.org/DesktopWebPlatform",
-            "http://schema.org/MobileWebPlatform"
-          ]
+      {
+        "@type": "WebPage",
+        "url": "https://spa-blanc-aroma.com/reservation.html",
+        "name": "ご予約・空き状況確認 - Spa Blanc Aroma",
+        "isPartOf": {
+          "@id": "https://spa-blanc-aroma.com/#website"
         },
-        "result": {
-          "@type": "Reservation",
-          "name": "Spa Blanc Aroma 施術予約"
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://spa-blanc-aroma.com/reservation.html",
+            "actionPlatform": [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform"
+            ]
+          },
+          "result": {
+            "@type": "Reservation",
+            "name": "Spa Blanc Aroma 施術予約"
+          }
         }
       }
-    }
-  ]
-}
+    ]
+  }
   </script>
 </head>
 <body>
 
-    <!-- ハンバーガーボタン & サイドバー -->
-    <button class="menu-toggle-btn" onclick="openNav()" aria-label="メニューを開く">☰</button>
+  <!-- ハンバーガーボタン & サイドバー -->
+  <button class="menu-toggle-btn" onclick="openNav()" aria-label="メニューを開く">☰</button>
 
-    <div class="sidebar-overlay" id="overlay" onclick="closeNav()"></div>
+  <div class="sidebar-overlay" id="overlay" onclick="closeNav()"></div>
 
-    <aside class="sidebar" id="sidebar">
-      <button class="close-btn" onclick="closeNav()" aria-label="メニューを閉じる">✕</button>
-      <ul class="sidebar-menu">
-        <li><a href="index.html">トップ</a></li>
-        <li><a href="reservation.html">予約・空き状況確認</a></li>
-        <li><a href="schedule.html">週間スケジュール</a></li>
-        <li><a href="column.html">コラム一覧</a></li>
-        <li><a href="voice/customer_voice.html">お客様の声</a></li>
-        <li><a href="news.html">お知らせ</a></li>
-        <li><a href="about.html">店舗概要</a></li>
-        <li><a href="recruit.html">セラピスト募集</a></li>
-        <!-- サイドバー内の多言語切り替え -->
-        <li style="border-top: 1px solid #eee; margin-top: 15px; padding-top: 15px; text-align: center;">
-          <div class="sidebar-lang-container" style="font-size: 12px; font-weight: bold;">
-            <span style="color: #b39b7d;">日本語</span>
-            <span style="color: #ccc; font-weight: normal;">|</span>
-            <a href="english.html" style="color: #555; text-decoration: none;">English</a>
-            <span style="color: #ccc; font-weight: normal;">|</span>
-            <a href="chinese.html" style="color: #555; text-decoration: none;">中文</a>
-          </div>
-        </li>
-        <li style="margin-top: 5px;"><a href="admin.html" class="admin-link">🔒 管理者画面</a></li>
-      </ul>
-    </aside>
-
-    <header class="site-header">
-        <div class="logo">
-          <a href="index.html">
-            <img src="logo.png" alt="Spa Blanc Aroma 店舗ロゴ" class="header-logo-img">
-            <span>Spa Blanc Aroma</span>
-          </a>
+  <aside class="sidebar" id="sidebar">
+    <button class="close-btn" onclick="closeNav()" aria-label="メニューを閉じる">✕</button>
+    <ul class="sidebar-menu">
+      <li><a href="index.html">トップ</a></li>
+      <li><a href="reservation.html">予約・空き状況確認</a></li>
+      <li><a href="schedule.html">週間スケジュール</a></li>
+      <li><a href="column.html">コラム一覧</a></li>
+      <li><a href="voice/customer_voice.html">お客様の声</a></li>
+      <li><a href="news.html">お知らせ</a></li>
+      <li><a href="about.html">店舗概要</a></li>
+      <li><a href="recruit.html">セラピスト募集</a></li>
+      <!-- サイドバー内の多言語切り替え -->
+      <li style="border-top: 1px solid #eee; margin-top: 15px; padding-top: 15px; text-align: center;">
+        <div class="sidebar-lang-container" style="font-size: 12px; font-weight: bold;">
+          <span style="color: #b39b7d;">日本語</span>
+          <span style="color: #ccc; font-weight: normal;">|</span>
+          <a href="english.html" style="color: #555; text-decoration: none;">English</a>
+          <span style="color: #ccc; font-weight: normal;">|</span>
+          <a href="chinese.html" style="color: #555; text-decoration: none;">中文</a>
         </div>
-        <nav class="nav-menu">
-            <a href="index.html#about">About</a>
-            <a href="index.html#therapist">Therapist</a>
-            <a href="index.html#service">Service</a>
-            <a href="index.html#menu">Price</a>
-            <a href="index.html#flow">Flow</a>
-            <a href="index.html#faq">FAQ</a>
-            <a href="column.html">Column</a>
-            <a href="reservation.html" class="nav-btn">ご予約</a>
-        </nav>
-    </header>
+      </li>
+      <li style="margin-top: 5px;"><a href="admin.html" class="admin-link">🔒 管理者画面</a></li>
+    </ul>
+  </aside>
 
-    <div class="page-header">
-      <span class="section-en">Reservation</span>
-      <h1>ご予約・空き状況確認</h1>
+  <header class="site-header">
+    <div class="logo">
+      <a href="index.html">
+        <img src="logo.png" alt="Spa Blanc Aroma 店舗ロゴ" class="header-logo-img">
+        <span>Spa Blanc Aroma</span>
+      </a>
     </div>
+    <nav class="nav-menu">
+      <a href="index.html#therapist">Therapist</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="index.html#service">Service</a>
+      <a href="index.html#menu">Price</a>
+      <a href="index.html#flow">Flow</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="column.html">Column</a>
+      <a href="voice/customer_voice.html">Voice</a>
+      <!-- ヘッダー側の多言語切り替え -->
+      <div class="lang-switch" style="display: flex; gap: 6px; align-items: center; font-size: 12px; margin-left: 5px; padding-left: 10px; border-left: 1px solid #ddd; white-space: nowrap;">
+        <span style="font-weight: bold; color: #b39b7d;">JP</span>
+        <span style="color: #ccc;">|</span>
+        <a href="english.html" style="color: #666; text-decoration: none;">EN</a>
+        <span style="color: #ccc;">|</span>
+        <a href="chinese.html" style="color: #666; text-decoration: none;">中文</a>
+      </div>
+      <a href="reservation.html" class="nav-btn">ご予約</a>
+    </nav>
+  </header>
 
-<div class="container-form" id="app">
-  <div id="latestNewsArea"></div>
-  
-  <div id="loading" class="loading-box">
-    <div class="spinner"></div>
-    <p id="loadingMsg" class="loading-text">データを読み込み中...</p>
-  </div>
-  
-  <!-- Step 0: セラピスト選択 -->
-  <div id="step0" style="display:none">
-    <h2>1. セラピスト選択</h2>
-    <div class="form-group" style="max-width: 500px; margin: 0 auto 20px;">
-      <label for="therapistSelect" style="font-weight: 500; color: #555; display: block; margin-bottom: 8px; font-size: 0.95rem;">ご希望のセラピストを選択してください</label>
-      <select id="therapistSelect">
-        <option value="指名なし">指名なし</option>
-      </select>
-    </div>
-    <div style="max-width: 400px; margin: 0 auto;">
-      <button class="action-btn" onclick="confirmTherapist()">次へ（日付選択）</button>
-    </div>
+  <div class="page-header">
+    <span class="section-en">Reservation</span>
+    <h1>ご予約・空き状況確認</h1>
   </div>
 
-  <!-- Step 1: 日付選択 -->
-  <div id="step1" style="display:none">
-    <h2>2. 日付選択</h2>
-    <p id="selectedTherapistText" style="text-align:center; font-weight:500; color:#b39b7d; margin-bottom:20px; font-size: 1.1rem;"></p>
-    <input type="text" id="datePicker" style="display:none;">
-    <button onclick="backToStep0()" style="margin-top:25px; background:none; border:none; text-decoration:underline; width:100%; cursor:pointer; color:#666;">セラピスト選択に戻る</button>
-  </div>
-  
-  <!-- Step 2: 時間選択 -->
-  <div id="step2" style="display:none">
-    <h2>3. 時間選択</h2>
-    <p id="selectedDateText" style="text-align:center; font-weight:500; color:#3b3530; margin-bottom:20px; font-size: 1.1rem;"></p>
-    <div id="timeSlots" class="time-slots"></div>
-    <button onclick="backToStep1()" style="margin-top:25px; background:none; border:none; text-decoration:underline; width:100%; cursor:pointer; color:#666;">日時選択に戻る</button>
-  </div>
-  
-  <!-- Step 3: 詳細入力 -->
-  <div id="step3" style="display:none">
-    <h2>4. 詳細入力</h2>
+  <div class="container-form" id="app">
+    <div id="latestNewsArea"></div>
+
+    <!-- 4ステップ進行バー -->
+    <div class="booking-stepper" id="bookingStepper" aria-label="予約ステップ">
+      <div class="stepper-step is-active" id="stepper-0">
+        <span class="stepper-circle">1</span>
+        <span>セラピスト</span>
+      </div>
+      <div class="stepper-step" id="stepper-1">
+        <span class="stepper-circle">2</span>
+        <span>日付選択</span>
+      </div>
+      <div class="stepper-step" id="stepper-2">
+        <span class="stepper-circle">3</span>
+        <span>コース・時間</span>
+      </div>
+      <div class="stepper-step" id="stepper-3">
+        <span class="stepper-circle">4</span>
+        <span>詳細入力</span>
+      </div>
+    </div>
     
-    <div class="step3-grid">
-      <!-- 左カラム（PC表示時）：ご予約サマリー ＆ キャンセル規定 -->
-      <div>
-        <div class="summary-card">
-          <h3 style="margin: 0 0 15px 0; font-size: 1.05rem; color: #b39b7d; border-bottom: 1px solid #e8e3da; padding-bottom: 8px;">選択中のご予約内容</h3>
-          <p><strong>指名セラピスト:</strong> <span id="summaryTherapist">指名なし</span></p>
-          <p><strong>ご予約日時:</strong> <span id="summaryDateTime">-</span></p>
-          <div class="form-group" style="margin-top: 15px; margin-bottom: 0;">
-            <label style="font-weight: 500; color: #555; display: block; margin-bottom: 8px; font-size: 0.95rem;">コース選択</label>
-            <select id="course" onchange="toggleOutcallFields()">
-              <option value="60">60分コース (9,000円) - オイルマッサージ</option>
-              <option value="90">90分コース (12,000円) - 指圧＋オイル</option>
-              <option value="120">120分コース (14,000円) - 足裏＋指圧＋オイル</option>
-              <option value="出張60">出張60分コース (10,000円〜) - オイルマッサージ（無香料のみ）</option>
-              <option value="出張90">出張90分コース (13,000円〜) - 指圧＋オイル（無香料のみ）</option>
-              <option value="出張120">出張120分コース (15,000円〜) - 足裏＋指圧＋オイル（無香料のみ）</option>
-            </select>
-            <p style="font-size: 0.8rem; color: #888; margin: 8px 0 0 0; line-height: 1.4;">※出張コースの場合は、無香料オイルのみの対応となります。</p>
-          </div>
-        </div>
+    <div id="loading" class="loading-box">
+      <div class="spinner"></div>
+      <p id="loadingMsg" class="loading-text">データを読み込み中...</p>
+    </div>
+    
+    <!-- Step 0: セラピスト選択 -->
+    <div id="step0" style="display:none">
+      <h2>1. セラピスト選択</h2>
+      <p style="font-size: 0.88rem; color: #666; margin-bottom: 12px;">ご希望のセラピストをタップして選択してください。</p>
+      <div id="therapistVisualCards" class="therapist-visual-cards"></div>
+      <div class="form-group" style="display:none;">
+        <select id="therapistSelect">
+          <option value="指名なし">指名なし</option>
+        </select>
+      </div>
+      <div style="max-width: 400px; margin: 0 auto;">
+        <button class="action-btn" onclick="confirmTherapist()">次へ（日付選択） →</button>
+      </div>
+    </div>
 
-        <!-- キャンセル規定カード -->
-        <div class="cancel-policy-card">
-          <h4>キャンセル規定について</h4>
-          <ul>
-            <li><span>前日のキャンセル</span><strong style="color: #b39b7d;">施術料金の 50%</strong></li>
-            <li><span>当日・無断キャンセル</span><strong style="color: #c0392b;">施術料金の 100%</strong></li>
-          </ul>
+    <!-- Step 1: 日付選択 -->
+    <div id="step1" style="display:none">
+      <h2>2. 日付選択</h2>
+      <p id="selectedTherapistText" style="text-align:center; font-weight:500; color:#b39b7d; margin-bottom:20px; font-size: 1.1rem;"></p>
+      <input type="text" id="datePicker" style="display:none;">
+      <button onclick="backToStep0()" style="margin-top:25px; background:none; border:none; text-decoration:underline; width:100%; cursor:pointer; color:#666;">セラピスト選択に戻る</button>
+    </div>
+    
+    <!-- Step 2: コース・時間選択 -->
+    <div id="step2" style="display:none">
+      <h2>3. コース・時間選択</h2>
+      <p id="selectedDateText" style="text-align:center; font-weight:500; color:#3b3530; margin-bottom:16px; font-size: 1.1rem;"></p>
+
+      <div class="summary-card" style="margin-bottom: 20px;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label style="font-weight: 500; color: #555; display: block; margin-bottom: 8px; font-size: 0.95rem;">ご希望のコースを選択してください</label>
+          <select id="course" onchange="onCourseChange()">
+            <option value="60">60分コース (9,000円) - オイルマッサージ</option>
+            <option value="90">90分コース (12,000円) - 指圧＋オイル</option>
+            <option value="120">120分コース (14,000円) - 足裏＋指圧＋オイル</option>
+            <option value="出張60">出張60分コース (10,000円〜) - オイルマッサージ（無香料のみ）</option>
+            <option value="出張90">出張90分コース (13,000円〜) - 指圧＋オイル（無香料のみ）</option>
+            <option value="出張120">出張120分コース (15,000円〜) - 足裏＋指圧＋オイル（無香料のみ）</option>
+          </select>
+          <div class="price-estimate-pill">
+            <span>お支払い目安</span>
+            <span class="price-estimate-val" id="summaryPriceEstimate">¥9,000（税込）</span>
+          </div>
+          <p style="font-size: 0.8rem; color: #888; margin: 8px 0 0 0; line-height: 1.4;">※コース時間が出勤終了時刻を超える時間帯は自動的に選択不可となります。<br>※出張コースの場合は、無香料オイルのみの対応となります。</p>
         </div>
       </div>
 
-      <!-- 右カラム（PC表示時）：お客様情報フォーム -->
-      <div class="customer-inputs">
-        <div class="form-group">
-          <label style="font-weight: 500; color: #555; display: block; margin-bottom: 6px; font-size: 0.9rem;">お名前 <span style="color:#d9534f;">*</span></label>
-          <input type="text" id="name" placeholder="例: 山田 太郎">
-        </div>
-        <div class="form-group">
-          <label style="font-weight: 500; color: #555; display: block; margin-bottom: 6px; font-size: 0.9rem;">メールアドレス <span style="color:#d9534f;">*</span></label>
-          <input type="email" id="email" placeholder="例: example@email.com">
-        </div>
-        <div class="form-group">
-          <label style="font-weight: 500; color: #555; display: block; margin-bottom: 6px; font-size: 0.9rem;">電話番号 <span style="color:#d9534f;">*</span></label>
-          <input type="tel" id="tel" placeholder="例: 09012345678">
+      <div class="slot-legend"><span class="slot-legend-badge"><span class="slot-box-ok"></span>ご予約可能</span><span class="slot-legend-badge"><span class="slot-box-ng"></span>受付終了・時間外</span></div>
+      <div id="noSlotNotice" style="display:none; text-align:center; padding:16px; background:#faf8f5; border:1px solid #e8e3da; border-radius:8px; color:#666; font-size:0.9rem; margin-bottom:12px;"></div>
+      <div id="timeSlots" class="time-slots"></div>
+      <button onclick="backToStep1()" style="margin-top:25px; background:none; border:none; text-decoration:underline; width:100%; cursor:pointer; color:#666;">日付選択に戻る</button>
+    </div>
+    
+    <!-- Step 3: 詳細入力 -->
+    <div id="step3" style="display:none">
+      <h2>4. 詳細入力</h2>
+      
+      <div class="step3-grid">
+        <!-- 左カラム（PC表示時）：ご予約サマリー ＆ キャンセル規定 -->
+        <div>
+          <div class="summary-card">
+            <h3 style="margin: 0 0 15px 0; font-size: 1.05rem; color: #b39b7d; border-bottom: 1px solid #e8e3da; padding-bottom: 8px;">選択中のご予約内容</h3>
+            <p><strong>指名セラピスト:</strong> <span id="summaryTherapist">指名なし</span></p>
+            <p><strong>ご予約日時:</strong> <span id="summaryDateTime">-</span></p>
+            <p><strong>選択コース:</strong> <span id="summaryCourseText">-</span></p>
+            <div class="price-estimate-pill">
+              <span>お支払い目安</span>
+              <span class="price-estimate-val" id="summaryPriceEstimateStep3">¥9,000（税込）</span>
+            </div>
+            <button type="button" onclick="backToStep2()" style="margin-top:12px; width:100%; padding:9px; background:#fff; border:1px solid #b39b7d; color:#8c7355; border-radius:6px; font-size:0.85rem; cursor:pointer;">コース・時間を変更する</button>
+          </div>
+
+          <!-- キャンセル規定カード -->
+          <div class="cancel-policy-card">
+            <h4>キャンセル規定について</h4>
+            <ul>
+              <li><span>前日のキャンセル</span><strong style="color: #b39b7d;">施術料金の 50%</strong></li>
+              <li><span>当日・無断キャンセル</span><strong style="color: #c0392b;">施術料金の 100%</strong></li>
+            </ul>
+          </div>
         </div>
 
-        <!-- 出張先入力欄（出張コース選択時のみ表示） -->
-        <div id="outcallSection" style="display:none; background: #faf8f5; border: 1px solid #e8e3da; border-radius: 8px; padding: 18px; margin-bottom: 20px;">
-          <h3 style="margin: 0 0 10px 0; font-size: 0.95rem; color: #b39b7d; border-bottom: 1px solid #e0dcd5; padding-bottom: 6px;">出張先のご入力（ホテルの場合 または ご自宅の場合 いずれか必須）</h3>
-          <p style="font-size: 0.8rem; color: #e74c3c; margin-bottom: 15px; line-height: 1.5;">※出張交通費として+1,000円(超えた分は実費)頂きます。交通費は個室からの交通費です。<br>※出張コースの場合は、無香料オイルのみの対応となります。</p>
-          
+        <!-- 右カラム（PC表示時）：お客様情報フォーム -->
+        <div class="customer-inputs">
           <div class="form-group">
-            <label style="font-weight: 500; color: #555; display: block; margin-bottom: 6px; font-size: 0.85rem;">■ ホテルの場合</label>
-            <input type="text" id="outcallHotel" placeholder="（ホテル名）（部屋番号）例: 新大阪ホテル 501号室">
+            <label style="font-weight: 500; color: #555; display: block; margin-bottom: 6px; font-size: 0.9rem;">お名前 <span style="color:#d9534f;">*</span></label>
+            <input type="text" id="name" placeholder="例: 山田 太郎">
           </div>
-          <div class="form-group" style="margin-bottom: 0;">
-            <label style="font-weight: 500; color: #555; display: block; margin-bottom: 6px; font-size: 0.85rem;">■ ご自宅の場合</label>
-            <input type="text" id="outcallHome" placeholder="（住所）（最寄り駅と徒歩分数）例: 大阪市東淀川区... 淡路駅徒歩5分">
+          <div class="form-group">
+            <label style="font-weight: 500; color: #555; display: block; margin-bottom: 6px; font-size: 0.9rem;">メールアドレス <span style="color:#d9534f;">*</span></label>
+            <input type="email" id="email" placeholder="例: example@email.com">
+          </div>
+          <div class="form-group">
+            <label style="font-weight: 500; color: #555; display: block; margin-bottom: 6px; font-size: 0.9rem;">電話番号 <span style="color:#d9534f;">*</span></label>
+            <input type="tel" id="tel" placeholder="例: 09012345678">
+          </div>
+
+          <!-- 出張先入力欄（出張コース選択時のみ表示） -->
+          <div id="outcallSection" style="display:none; background: #faf8f5; border: 1px solid #e8e3da; border-radius: 8px; padding: 18px; margin-bottom: 20px;">
+            <h3 style="margin: 0 0 10px 0; font-size: 0.95rem; color: #b39b7d; border-bottom: 1px solid #e0dcd5; padding-bottom: 6px;">出張先のご入力（ホテルの場合 または ご自宅の場合 いずれか必須）</h3>
+            <p style="font-size: 0.8rem; color: #e74c3c; margin-bottom: 15px; line-height: 1.5;">※出張交通費として+1,000円(超えた分は実費)頂きます。交通費は個室からの交通費です。<br>※出張コースの場合は、無香料オイルのみの対応となります。</p>
+            
+            <div class="form-group">
+              <label style="font-weight: 500; color: #555; display: block; margin-bottom: 6px; font-size: 0.85rem;">■ ホテルの場合</label>
+              <input type="text" id="outcallHotel" placeholder="（ホテル名）（部屋番号）例: 新大阪ホテル 501号室">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label style="font-weight: 500; color: #555; display: block; margin-bottom: 6px; font-size: 0.85rem;">■ ご自宅の場合</label>
+              <input type="text" id="outcallHome" placeholder="（住所）（最寄り駅と徒歩分数）例: 大阪市東淀川区... 淡路駅徒歩5分">
+            </div>
+          </div>
+
+          <!-- 備考欄 -->
+          <div class="form-group">
+            <label style="font-weight: 500; color: #555; display: block; margin-bottom: 6px; font-size: 0.9rem;">備考欄</label>
+            <textarea id="remarks" rows="3" placeholder="ご要望やご質問などがございましたらご記入ください"></textarea>
+          </div>
+
+          <!-- 個人情報の取り扱いに関する簡単な記載・同意チェック -->
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label style="font-weight: 500; color: #555; display: block; margin-bottom: 6px; font-size: 0.9rem;">個人情報の取り扱いについて</label>
+            <div class="privacy-box">
+              ご入力いただいた個人情報（お名前・メールアドレス・電話番号等）は、ご予約の確認、当サロンからのご連絡、およびサービス提供の目的でのみ使用し、厳重に管理いたします。第三者に提供することはございません。
+            </div>
+            <label class="privacy-checkbox-wrap">
+              <input type="checkbox" id="privacyAgree">
+              <span>個人情報の取り扱いに同意する</span>
+            </label>
           </div>
         </div>
 
-        <!-- 備考欄 -->
-        <div class="form-group">
-          <label style="font-weight: 500; color: #555; display: block; margin-bottom: 6px; font-size: 0.9rem;">備考欄</label>
-          <textarea id="remarks" rows="3" placeholder="ご要望やご質問などがございましたらご記入ください"></textarea>
+        <!-- 送信・戻るボタン -->
+        <div class="step3-actions">
+          <button id="submitBtn">予約を送信する</button>
+          <button onclick="backToStep2()" style="margin-top:15px; background:none; border:none; text-decoration:underline; width:100%; cursor:pointer; color:#666;">時間選択に戻る</button>
         </div>
-
-        <!-- 個人情報の取り扱いに関する簡単な記載・同意チェック -->
-        <div class="form-group" style="margin-bottom: 10px;">
-          <label style="font-weight: 500; color: #555; display: block; margin-bottom: 6px; font-size: 0.9rem;">個人情報の取り扱いについて</label>
-          <div class="privacy-box">
-            ご入力いただいた個人情報（お名前・メールアドレス・電話番号等）は、ご予約の確認、当サロンからのご連絡、およびサービス提供の目的でのみ使用し、厳重に管理いたします。第三者に提供することはございません。
-          </div>
-          <label class="privacy-checkbox-wrap">
-            <input type="checkbox" id="privacyAgree">
-            <span>個人情報の取り扱いに同意する</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- 送信・戻るボタン -->
-      <div class="step3-actions">
-        <button id="submitBtn">予約を送信する</button>
-        <button onclick="backToStep2()" style="margin-top:15px; background:none; border:none; text-decoration:underline; width:100%; cursor:pointer; color:#666;">時間選択に戻る</button>
       </div>
     </div>
   </div>
-</div>
 
-<!-- フッター -->
-<footer>
-        <div class="sns-links">
-            <a href="https://x.com/spa_blancaroma" target="_blank" rel="noopener noreferrer" class="sns-btn x-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                <span>@spa_blancaroma</span>
-            </a>
-            <a href="https://www.instagram.com/spa.blanc.aroma/" target="_blank" rel="noopener noreferrer" class="sns-btn insta-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                <span>@spa.blanc.aroma</span>
-            </a>
-            <a href="https://www.threads.net/@spa.blanc.aroma" target="_blank" rel="noopener noreferrer" class="sns-btn threads-btn">
-                <img src="threads-icon.png" alt="Threads" class="threads-icon-img">
-                <span>@spa.blanc.aroma</span>
-            </a>
-        </div>
-        <p>&copy; Spa Blanc Aroma All Rights Reserved.</p>
-    </footer>
+  <!-- フッター -->
+  <footer>
+    <div class="sns-links">
+      <a href="https://x.com/spa_blancaroma" target="_blank" rel="noopener noreferrer" class="sns-btn x-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span>@spa_blancaroma</span>
+      </a>
+      <a href="https://www.instagram.com/spa.blanc.aroma/" target="_blank" rel="noopener noreferrer" class="sns-btn insta-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        <span>@spa.blanc.aroma</span>
+      </a>
+      <a href="https://www.threads.net/@spa.blanc.aroma" target="_blank" rel="noopener noreferrer" class="sns-btn threads-btn">
+        <img src="threads-icon.png" alt="Threads" class="threads-icon-img">
+        <span>@spa.blanc.aroma</span>
+      </a>
+    </div>
+    <p>&copy; Spa Blanc Aroma All Rights Reserved.</p>
+  </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ja.js"></script>
-<script>
-  function openNav() {
-    document.getElementById('sidebar').classList.add('is-active');
-    document.getElementById('overlay').classList.add('is-active');
-  }
-
-  function closeNav() {
-    document.getElementById('sidebar').classList.remove('is-active');
-    document.getElementById('overlay').classList.remove('is-active');
-  }
-
-  const API_URL = "https://script.google.com/macros/s/AKfycbzINJ6cRRGnjW4n1n1zW42LDRqziMAkOKwDZrwMhMWnNdmO74K815ld_gbcnB94eh8/exec";
-
-  let bizDays = [], booked = [], selTherapist = "指名なし", selDate = "", selTime = "";
-  let fpInstance = null;
-  let scheduleCache = {}; 
-  let loadingTimers = [];
-
-  function showProgressLoading(initialMsg) {
-    loadingTimers.forEach(t => clearTimeout(t));
-    loadingTimers = [];
-
-    const loadingEl = document.getElementById('loading');
-    if (loadingEl) {
-      loadingEl.style.display = 'block';
-      loadingEl.className = 'loading-box';
-      loadingEl.innerHTML = `
-        <div class="spinner"></div>
-        <p id="loadingMsg" class="loading-text">${initialMsg}</p>
-      `;
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ja.js"></script>
+  <script>
+    function openNav() {
+      document.getElementById('sidebar').classList.add('is-active');
+      document.getElementById('overlay').classList.add('is-active');
     }
 
-    loadingTimers.push(setTimeout(() => {
-      const msgEl = document.getElementById('loadingMsg');
-      if (msgEl) msgEl.innerText = "最新の予約状況を照会中です...";
-    }, 4000));
-
-    loadingTimers.push(setTimeout(() => {
-      const msgEl = document.getElementById('loadingMsg');
-      if (msgEl) msgEl.innerText = "システムの起動に少し時間がかかっています。そのままお待ちください...";
-    }, 10000));
-  }
-
-  function hideProgressLoading() {
-    loadingTimers.forEach(t => clearTimeout(t));
-    loadingTimers = [];
-    const loadingEl = document.getElementById('loading');
-    if (loadingEl) loadingEl.style.display = 'none';
-  }
-
-  function showErrorWithRetry(message, retryCallbackName) {
-    hideProgressLoading();
-    const loadingEl = document.getElementById('loading');
-    if (loadingEl) {
-      loadingEl.style.display = 'block';
-      loadingEl.className = 'error-box';
-      loadingEl.innerHTML = `
-        <p style="margin: 0 0 10px 0; font-weight: 500;">データの読み込みに時間がかかっています。</p>
-        <p style="font-size: 0.85rem; margin-bottom: 15px; opacity: 0.8;">(${message})</p>
-        <button class="retry-btn" onclick="${retryCallbackName}()">🔄 もう一度試す</button>
-      `;
+    function closeNav() {
+      document.getElementById('sidebar').classList.remove('is-active');
+      document.getElementById('overlay').classList.remove('is-active');
     }
-  }
 
-  function jsonp(action, params = {}) {
-    return new Promise((resolve, reject) => {
-      const callbackName = 'jsonp_' + Math.random().toString(36).substr(2, 9);
-      const script = document.createElement('script');
-      
-      const timer = setTimeout(() => {
-        delete window[callbackName];
-        if (script.parentNode) document.body.removeChild(script);
-        reject(new Error('通信タイムアウトが発生しました'));
-      }, 25000);
+    const API_URL = "https://script.google.com/macros/s/AKfycbzINJ6cRRGnjW4n1n1zW42LDRqziMAkOKwDZrwMhMWnNdmO74K815ld_gbcnB94eh8/exec";
 
-      window[callbackName] = function(data) {
-        clearTimeout(timer);
-        delete window[callbackName];
-        if (script.parentNode) document.body.removeChild(script);
-        if (data && (data.error || data.success === false)) {
-          reject(new Error(data.error || data.message || 'エラーが発生しました'));
-        } else {
-          resolve(data);
+    let bizDays = [], booked = [], byTherapistMap = {}, selTherapist = "指名なし", selDate = "", selTime = "";
+    let fpInstance = null;
+    let scheduleCache = {}; 
+    let loadingTimers = [];
+
+    function timeStrToMinutes(tStr) {
+      if (!tStr) return null;
+      const str = String(tStr).trim();
+      if (str.startsWith('翌')) {
+        const p = str.replace('翌', '').split(':');
+        if (p.length >= 2) return (parseInt(p[0], 10) + 24) * 60 + parseInt(p[1], 10);
+      }
+      const p = str.split(':');
+      if (p.length >= 2) {
+        let h = parseInt(p[0], 10);
+        const m = parseInt(p[1], 10);
+        if (isNaN(h) || isNaN(m)) return null;
+        if (h >= 0 && h < 6) h += 24;
+        return h * 60 + m;
+      }
+      return null;
+    }
+
+    function minutesToTimeLabel(totalMin) {
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+      const dispH = h >= 24 ? `翌${String(h - 24).padStart(2, '0')}` : String(h).padStart(2, '0');
+      return `${dispH}:${String(m).padStart(2, '0')}`;
+    }
+
+    function getCourseMinutes(courseVal) {
+      return parseInt(String(courseVal).replace(/[^0-9]/g, ''), 10) || 60;
+    }
+
+    function buildSlotDateTimeStr(baseDateStr, totalMin) {
+      const parts = baseDateStr.split('-').map(Number);
+      const dt = new Date(parts[0], parts[1] - 1, parts[2], Math.floor(totalMin / 60), totalMin % 60);
+      const y = dt.getFullYear();
+      const mm = String(dt.getMonth() + 1).padStart(2, '0');
+      const dd = String(dt.getDate()).padStart(2, '0');
+      const hh = String(dt.getHours()).padStart(2, '0');
+      const min = String(dt.getMinutes()).padStart(2, '0');
+      return `${y}-${mm}-${dd} ${hh}:${min}`;
+    }
+
+    function canBookForTherapistData(tData, dateStr, slotStartMin, courseMin) {
+      if (!tData || !tData.bizDays) return false;
+      const day = tData.bizDays.find(b => b.date === dateStr);
+      if (!day) return false;
+
+      const sStart = (typeof day.startMin === 'number') ? day.startMin : timeStrToMinutes(day.start);
+      const sEnd = (typeof day.endMin === 'number') ? day.endMin : timeStrToMinutes(day.end);
+      if (sStart === null || sEnd === null) return false;
+
+      const slotEndMin = slotStartMin + courseMin;
+      // 出勤時間外チェック（開始が勤務開始前、または終了が勤務終了後なら不可）
+      if (slotStartMin < sStart || slotEndMin > sEnd) {
+        return false;
+      }
+
+      // 施術時間中の全30分枠に既存予約がないかチェック
+      const bookedList = tData.booked || [];
+      for (let m = slotStartMin; m < slotEndMin; m += 30) {
+        const dtStr = buildSlotDateTimeStr(dateStr, m);
+        if (bookedList.includes(dtStr)) {
+          return false;
         }
-      };
+      }
+      return true;
+    }
 
-      const query = new URLSearchParams({ action, callback: callbackName, ...params }).toString();
-      script.src = `${API_URL}?${query}`;
-      script.onerror = () => {
-        clearTimeout(timer);
-        delete window[callbackName];
-        if (script.parentNode) document.body.removeChild(script);
-        reject(new Error('通信エラーが発生しました'));
-      };
-      document.body.appendChild(script);
-    });
-  }
-
-  async function postApi(action, payload = {}, retries = 2, delay = 1000) {
-    for (let i = 0; i <= retries; i++) {
-      try {
-        const response = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: action, ...payload })
-        });
-
-        if (!response.ok) {
-          throw new Error(`サーバーエラーが発生しました (${response.status})`);
+    function isSlotAvailableForCourse(dateStr, slotStartMin, courseVal) {
+      const courseMin = getCourseMinutes(courseVal);
+      if (selTherapist && selTherapist !== '指名なし') {
+        const tData = byTherapistMap[selTherapist] || { bizDays, booked };
+        return canBookForTherapistData(tData, dateStr, slotStartMin, courseMin);
+      } else {
+        const entries = Object.values(byTherapistMap);
+        if (entries.length > 0) {
+          return entries.some(tData => canBookForTherapistData(tData, dateStr, slotStartMin, courseMin));
         }
-
-        const result = await response.json();
-        if (result.error || result.success === false) {
-          throw new Error(result.error || result.message || 'エラーが発生しました');
-        }
-
-        return result;
-      } catch (error) {
-        if (i === retries) {
-          console.error("API呼び出し最終失敗:", error);
-          throw new Error("通信が混み合っているか不安定です。時間を置いてもう一度お試しのうえ、送信してください。");
-        }
-        await new Promise(res => setTimeout(res, delay * (i + 1)));
+        return canBookForTherapistData({ bizDays, booked }, dateStr, slotStartMin, courseMin);
       }
     }
-  }
 
-  async function initApp() {
-    showProgressLoading("データを読み込み中...");
-    try {
-      // URLパラメータから therapist を取得
-      const urlParams = new URLSearchParams(window.location.search);
-      const paramTherapist = urlParams.get('therapist');
+    function updateStepper(activeIdx) {
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById('stepper-' + i);
+        if (!el) continue;
+        el.classList.remove('is-active', 'is-done');
+        if (i < activeIdx) {
+          el.classList.add('is-done');
+        } else if (i === activeIdx) {
+          el.classList.add('is-active');
+        }
+      }
+    }
 
-      // パラメータ指定があれば対象のセラピスト、無ければ '指名なし'
-      const targetTherapist = paramTherapist || '指名なし';
-      const initData = await jsonp('getAppInitData', { therapist: targetTherapist });
+    function renderTherapistVisualCards(therapistsList) {
+      const container = document.getElementById('therapistVisualCards');
+      const select = document.getElementById('therapistSelect');
+      if (!container || !select) return;
 
-      if (initData.news && initData.news.subject) {
-        const news = initData.news;
-        document.getElementById('latestNewsArea').innerHTML = `
-          <div style="background: #f8f6f2; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #e0dcd5; text-align: left;">
-            <h3 style="margin: 0 0 10px 0; font-size: 1rem; color: #3b3530; font-weight: 500;">最新のお知らせ</h3>
-            <p style="margin: 0 0 5px 0; font-size: 0.8rem; color: #888; font-family: 'Montserrat', sans-serif;">${news.date}</p>
-            <p style="margin: 0 0 5px 0; font-weight: 500; font-size: 0.95rem; color: #333;">${news.subject}</p>
-            <p style="margin: 0 0 10px 0; font-size: 0.9rem; color: #555; white-space: pre-wrap;">${news.body}</p>
-            <div style="text-align: right;"><a href="news.html" style="color: #b39b7d; font-weight: 500; font-size: 0.85rem; text-decoration: none;">お知らせ一覧へ ＞</a></div>
+      const metaMap = {
+        '指名なし': { img: 'logo.png', sub: '空いている最短枠を優先してご案内します' },
+        'そうた': { img: 'souta.jpg', sub: '25歳 / 176cm・62kg｜つるすべ肌×密着オイル・丁寧な指圧' },
+        'りょうすけ': { img: 'ryosuke.jpg', sub: '20歳 / 173cm・56kg｜水泳で鍛えたしなやかボディ・爽やか施術' }
+      };
+
+      const items = ['指名なし', ...(therapistsList || [])];
+      container.innerHTML = '';
+      items.forEach(name => {
+        const info = metaMap[name] || { img: 'logo.png', sub: '専属セラピストによる丁寧な施術' };
+        const card = document.createElement('div');
+        card.className = 't-choice-card' + (select.value === name ? ' is-selected' : '');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.innerHTML = `
+          <img src="${info.img}" alt="${name}" class="t-choice-avatar" style="${name === '指名なし' ? 'object-fit:contain;padding:8px;' : ''}">
+          <div class="t-choice-info">
+            <div class="t-choice-name">${name}</div>
+            <div class="t-choice-sub">${info.sub}</div>
           </div>
+          <div class="t-choice-check">✓</div>
+        `;
+        card.onclick = () => {
+          select.value = name;
+          container.querySelectorAll('.t-choice-card').forEach(c => c.classList.remove('is-selected'));
+          card.classList.add('is-selected');
+        };
+        container.appendChild(card);
+      });
+    }
+
+    function updatePriceEstimate() {
+      const courseEl = document.getElementById('course');
+      const priceEl = document.getElementById('summaryPriceEstimate');
+      const priceEl3 = document.getElementById('summaryPriceEstimateStep3');
+      if (!courseEl) return;
+      const priceMap = {
+        '60': '¥9,000（税込）',
+        '90': '¥12,000（税込）',
+        '120': '¥14,000（税込）',
+        '出張60': '¥10,000〜（＋交通費実費）',
+        '出張90': '¥13,000〜（＋交通費実費）',
+        '出張120': '¥15,000〜（＋交通費実費）'
+      };
+      const text = priceMap[courseEl.value] || '¥9,000（税込）';
+      if (priceEl) priceEl.innerText = text;
+      if (priceEl3) priceEl3.innerText = text;
+    }
+
+    function onCourseChange() {
+      updatePriceEstimate();
+      if (selDate) {
+        renderTime();
+      }
+    }
+
+    function showProgressLoading(initialMsg) {
+      loadingTimers.forEach(t => clearTimeout(t));
+      loadingTimers = [];
+
+      const loadingEl = document.getElementById('loading');
+      if (loadingEl) {
+        loadingEl.style.display = 'block';
+        loadingEl.className = 'loading-box';
+        loadingEl.innerHTML = `
+          <div class="spinner"></div>
+          <p id="loadingMsg" class="loading-text">${initialMsg}</p>
         `;
       }
 
-      const select = document.getElementById('therapistSelect');
-      select.innerHTML = '<option value="指名なし">指名なし</option>';
-      if (initData.therapists && initData.therapists.length > 0) {
-        initData.therapists.forEach(t => {
-          const opt = document.createElement('option');
-          opt.value = t;
-          opt.innerText = t;
-          select.appendChild(opt);
-        });
-      }
+      loadingTimers.push(setTimeout(() => {
+        const msgEl = document.getElementById('loadingMsg');
+        if (msgEl) msgEl.innerText = "最新の予約状況を照会中です...";
+      }, 4000));
 
-      if (initData.schedule) {
-        scheduleCache[targetTherapist] = initData.schedule;
-      }
+      loadingTimers.push(setTimeout(() => {
+        const msgEl = document.getElementById('loadingMsg');
+        if (msgEl) msgEl.innerText = "システムの起動に少し時間がかかっています。そのままお待ちください...";
+      }, 10000));
+    }
 
+    function hideProgressLoading() {
+      loadingTimers.forEach(t => clearTimeout(t));
+      loadingTimers = [];
+      const loadingEl = document.getElementById('loading');
+      if (loadingEl) loadingEl.style.display = 'none';
+    }
+
+    function showErrorWithRetry(message, retryCallbackName) {
       hideProgressLoading();
+      const loadingEl = document.getElementById('loading');
+      if (loadingEl) {
+        loadingEl.style.display = 'block';
+        loadingEl.className = 'error-box';
+        loadingEl.innerHTML = `
+          <p style="margin: 0 0 10px 0; font-weight: 500;">データの読み込みに時間がかかっています。</p>
+          <p style="font-size: 0.85rem; margin-bottom: 15px; opacity: 0.8;">(${message})</p>
+          <button class="retry-btn" onclick="${retryCallbackName}()">🔄 もう一度試す</button>
+        `;
+      }
+    }
 
-      // パラメータ指定がある場合、STEP 0（セラピスト選択）を自動でスキップして STEP 1（日付選択）を表示
-      if (paramTherapist && (paramTherapist === '指名なし' || (initData.therapists && initData.therapists.includes(paramTherapist)))) {
-        select.value = paramTherapist;
-        selTherapist = paramTherapist;
+    function jsonp(action, params = {}) {
+      return new Promise((resolve, reject) => {
+        const callbackName = 'jsonp_' + Math.random().toString(36).substr(2, 9);
+        const script = document.createElement('script');
+        
+        const timer = setTimeout(() => {
+          delete window[callbackName];
+          if (script.parentNode) document.body.removeChild(script);
+          reject(new Error('通信タイムアウトが発生しました'));
+        }, 25000);
+
+        window[callbackName] = function(data) {
+          clearTimeout(timer);
+          delete window[callbackName];
+          if (script.parentNode) document.body.removeChild(script);
+          if (data && (data.error || data.success === false)) {
+            reject(new Error(data.error || data.message || 'エラーが発生しました'));
+          } else {
+            resolve(data);
+          }
+        };
+
+        const query = new URLSearchParams({ action, callback: callbackName, ...params }).toString();
+        script.src = `${API_URL}?${query}`;
+        script.onerror = () => {
+          clearTimeout(timer);
+          delete window[callbackName];
+          if (script.parentNode) document.body.removeChild(script);
+          reject(new Error('通信エラーが発生しました'));
+        };
+        document.body.appendChild(script);
+      });
+    }
+
+    async function postApi(action, payload = {}, retries = 2, delay = 1000) {
+      for (let i = 0; i <= retries; i++) {
+        try {
+          const response = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: action, ...payload })
+          });
+
+          if (!response.ok) {
+            throw new Error(`サーバーエラーが発生しました (${response.status})`);
+          }
+
+          const result = await response.json();
+          if (result.error || result.success === false) {
+            throw new Error(result.error || result.message || 'エラーが発生しました');
+          }
+
+          return result;
+        } catch (error) {
+          if (i === retries) {
+            console.error("API呼び出し最終失敗:", error);
+            throw new Error("通信が混み合っているか不安定です。時間を置いてもう一度お試しのうえ、送信してください。");
+          }
+          await new Promise(res => setTimeout(res, delay * (i + 1)));
+        }
+      }
+    }
+
+    async function initApp() {
+      showProgressLoading("データを読み込み中...");
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramTherapist = urlParams.get('therapist');
+        const targetTherapist = paramTherapist || '指名なし';
+        const initData = await jsonp('getAppInitData', { therapist: targetTherapist });
+
+        if (initData.news && initData.news.subject) {
+          const news = initData.news;
+          document.getElementById('latestNewsArea').innerHTML = `
+            <div style="background: #f8f6f2; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #e0dcd5; text-align: left;">
+              <h3 style="margin: 0 0 10px 0; font-size: 1rem; color: #3b3530; font-weight: 500;">最新のお知らせ</h3>
+              <p style="margin: 0 0 5px 0; font-size: 0.8rem; color: #888; font-family: 'Montserrat', sans-serif;">${news.date}</p>
+              <p style="margin: 0 0 5px 0; font-weight: 500; font-size: 0.95rem; color: #333;">${news.subject}</p>
+              <p style="margin: 0 0 10px 0; font-size: 0.9rem; color: #555; white-space: pre-wrap;">${news.body}</p>
+              <div style="text-align: right;"><a href="news.html" style="color: #b39b7d; font-weight: 500; font-size: 0.85rem; text-decoration: none;">お知らせ一覧へ ＞</a></div>
+            </div>
+          `;
+        }
+
+        const select = document.getElementById('therapistSelect');
+        select.innerHTML = '<option value="指名なし">指名なし</option>';
+        if (initData.therapists && initData.therapists.length > 0) {
+          initData.therapists.forEach(t => {
+            const opt = document.createElement('option');
+            opt.value = t;
+            opt.innerText = t;
+            select.appendChild(opt);
+          });
+        }
+
+        if (initData.schedule) {
+          scheduleCache[targetTherapist] = initData.schedule;
+        }
+
+        renderTherapistVisualCards(initData.therapists || []);
+        const paramCourse = urlParams.get("course");
+        if (paramCourse && document.getElementById("course")) {
+          document.getElementById("course").value = paramCourse;
+        }
+        updatePriceEstimate();
+        hideProgressLoading();
+
+        if (paramTherapist && (paramTherapist === '指名なし' || (initData.therapists && initData.therapists.includes(paramTherapist)))) {
+          select.value = paramTherapist;
+          selTherapist = paramTherapist;
+          const res = scheduleCache[selTherapist];
+          bizDays = res ? (res.bizDays || []) : [];
+          booked = res ? (res.booked || []) : [];
+          byTherapistMap = res ? (res.byTherapist || {}) : {};
+          document.getElementById('step0').style.display = 'none';
+          document.getElementById('step1').style.display = 'block';
+          updateStepper(1);
+          document.getElementById('selectedTherapistText').innerText = "担当セラピスト: " + selTherapist;
+          initCalendar();
+        } else {
+          document.getElementById('step0').style.display = 'block';
+          updateStepper(0);
+        }
+      } catch (err) {
+        showErrorWithRetry(err.message, 'initApp');
+      }
+    }
+
+    window.onload = function() {
+      initApp();
+    };
+
+    async function confirmTherapist() {
+      selTherapist = document.getElementById('therapistSelect').value;
+      document.getElementById('step0').style.display = 'none';
+
+      if (scheduleCache[selTherapist]) {
         const res = scheduleCache[selTherapist];
-        bizDays = res ? (res.bizDays || []) : [];
-        booked = res ? (res.booked || []) : [];
-        document.getElementById('step0').style.display = 'none';
+        bizDays = res.bizDays || [];
+        booked = res.booked || [];
+        byTherapistMap = res.byTherapist || {};
         document.getElementById('step1').style.display = 'block';
+        updateStepper(1);
         document.getElementById('selectedTherapistText').innerText = "担当セラピスト: " + selTherapist;
         initCalendar();
-      } else {
-        document.getElementById('step0').style.display = 'block';
+        return;
       }
-    } catch (err) {
-      showErrorWithRetry(err.message, 'initApp');
-    }
-  }
 
-  window.onload = function() {
-    initApp();
-  };
+      showProgressLoading('カレンダーを読み込み中...');
 
-  async function confirmTherapist() {
-    selTherapist = document.getElementById('therapistSelect').value;
-    document.getElementById('step0').style.display = 'none';
-
-    if (scheduleCache[selTherapist]) {
-      const res = scheduleCache[selTherapist];
-      bizDays = res.bizDays || [];
-      booked = res.booked || [];
-      document.getElementById('step1').style.display = 'block';
-      document.getElementById('selectedTherapistText').innerText = "担当セラピスト: " + selTherapist;
-      initCalendar();
-      return;
-    }
-
-    showProgressLoading('カレンダーを読み込み中...');
-
-    try {
-      const res = await jsonp('getTherapistScheduleData', { therapist: selTherapist });
-      scheduleCache[selTherapist] = res;
-      bizDays = res.bizDays || [];
-      booked = res.booked || [];
-      hideProgressLoading();
-      document.getElementById('step1').style.display = 'block';
-      document.getElementById('selectedTherapistText').innerText = "担当セラピスト: " + selTherapist;
-      initCalendar();
-    } catch (err) {
-      showErrorWithRetry(err.message, 'confirmTherapist');
-    }
-  }
-
-  function initCalendar() {
-    if (fpInstance) fpInstance.destroy();
-    fpInstance = flatpickr("#datePicker", {
-      locale: "ja", 
-      inline: true, 
-      minDate: "today",
-      disable: [function(date) { 
-        return !bizDays.find(b => b.date === flatpickr.formatDate(date, "Y-m-d")); 
-      }],
-      onChange: (d, s) => { 
-        selDate = s; 
-        document.getElementById('step1').style.display = 'none'; 
-        document.getElementById('step2').style.display = 'block';
-        document.getElementById('selectedDateText').innerText = selDate + " (" + selTherapist + ")"; 
-        renderTime(); 
+      try {
+        const res = await jsonp('getTherapistScheduleData', { therapist: selTherapist });
+        scheduleCache[selTherapist] = res;
+        bizDays = res.bizDays || [];
+        booked = res.booked || [];
+        byTherapistMap = res.byTherapist || {};
+        hideProgressLoading();
+        document.getElementById('step1').style.display = 'block';
+        updateStepper(1);
+        document.getElementById('selectedTherapistText').innerText = "担当セラピスト: " + selTherapist;
+        initCalendar();
+      } catch (err) {
+        showErrorWithRetry(err.message, 'confirmTherapist');
       }
-    });
-  }
+    }
 
-  function renderTime() {
-    const day = bizDays.find(b => b.date === selDate);
-    const slots = document.getElementById('timeSlots'); 
-    slots.innerHTML = '';
-    
-    if (!day) return;
+    function initCalendar() {
+      if (fpInstance) fpInstance.destroy();
+      fpInstance = flatpickr("#datePicker", {
+        locale: "ja", 
+        inline: true, 
+        minDate: "today",
+        disable: [function(date) { 
+          return !bizDays.find(b => b.date === flatpickr.formatDate(date, "Y-m-d")); 
+        }],
+        onChange: (d, s) => { 
+          selDate = s; 
+          document.getElementById('step1').style.display = 'none'; 
+          document.getElementById('step2').style.display = 'block';
+          updateStepper(2);
+          document.getElementById('selectedDateText').innerText = selDate + " (" + selTherapist + ")"; 
+          updatePriceEstimate();
+          renderTime(); 
+        }
+      });
+    }
 
-    const startHour = parseInt(String(day.start).split(':')[0], 10) || 10;
-    const endHour = parseInt(String(day.end).split(':')[0], 10) || 19;
+    function renderTime() {
+      const day = bizDays.find(b => b.date === selDate);
+      const slots = document.getElementById('timeSlots'); 
+      const noticeEl = document.getElementById('noSlotNotice');
+      slots.innerHTML = '';
+      if (noticeEl) noticeEl.style.display = 'none';
+      
+      if (!day) return;
 
-    for(let h = startHour; h < endHour; h++) {
-      [0, 30].forEach(m => {
-        let t = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}`;
-        let fullDateTime = selDate + ' ' + t;
-        
-        let slotTime = new Date(selDate.replace(/-/g, '/') + ' ' + t);
-        let now = new Date();
-        let isTooLate = (slotTime.getTime() - now.getTime()) < (3 * 60 * 60 * 1000);
+      const courseVal = document.getElementById('course').value;
+      const courseMin = getCourseMinutes(courseVal);
+      const startMin = (typeof day.startMin === 'number') ? day.startMin : timeStrToMinutes(day.start);
+      const endMin = (typeof day.endMin === 'number') ? day.endMin : timeStrToMinutes(day.end);
+      if (startMin === null || endMin === null) return;
 
-        let btn = document.createElement('button'); 
+      const now = new Date();
+      let enabledCount = 0;
+
+      for (let m = startMin; m < endMin; m += 30) {
+        const t = minutesToTimeLabel(m);
+        const slotDtStr = buildSlotDateTimeStr(selDate, m);
+        const slotTime = new Date(slotDtStr.replace(/-/g, '/'));
+        const isTooLate = (slotTime.getTime() - now.getTime()) < (3 * 60 * 60 * 1000);
+        const isAvailable = isSlotAvailableForCourse(selDate, m, courseVal);
+
+        const btn = document.createElement('button'); 
         btn.className = 'time-btn'; 
         btn.innerText = t;
         
-        if (booked.includes(fullDateTime) || isTooLate) btn.disabled = true;
+        if (isTooLate || !isAvailable) {
+          btn.disabled = true;
+        } else {
+          enabledCount++;
+        }
         
         btn.onclick = () => { 
           selTime = t; 
+          const selectedCourseEl = document.getElementById('course');
+          const endLabel = minutesToTimeLabel(m + courseMin);
+
           document.getElementById('step2').style.display = 'none'; 
           document.getElementById('step3').style.display = 'block';
+          updateStepper(3);
           
           document.getElementById('summaryTherapist').innerText = selTherapist;
-          document.getElementById('summaryDateTime').innerText = selDate + " " + selTime + "〜";
+          document.getElementById('summaryDateTime').innerText = `${selDate} ${selTime} 〜 ${endLabel}`;
+          document.getElementById('summaryCourseText').innerText = selectedCourseEl.options[selectedCourseEl.selectedIndex].text;
           toggleOutcallFields();
         };
         slots.appendChild(btn);
-      });
+      }
+
+      if (enabledCount === 0 && noticeEl) {
+        noticeEl.style.display = 'block';
+        noticeEl.innerText = `※ご選択中のコース（${courseMin}分）は、この日の出勤時間内に収まる空き枠がありません。別のコースまたは別の日程をお選びください。`;
+      }
     }
-  }
 
-  function toggleOutcallFields() {
-    const courseVal = document.getElementById('course').value;
-    const outcallSection = document.getElementById('outcallSection');
-    if (courseVal.startsWith('出張')) {
-      outcallSection.style.display = 'block';
-    } else {
-      outcallSection.style.display = 'none';
-      document.getElementById('outcallHotel').value = '';
-      document.getElementById('outcallHome').value = '';
+    function toggleOutcallFields() {
+      updatePriceEstimate();
+      const courseVal = document.getElementById('course').value;
+      const outcallSection = document.getElementById('outcallSection');
+      if (courseVal.startsWith('出張')) {
+        outcallSection.style.display = 'block';
+      } else {
+        outcallSection.style.display = 'none';
+        document.getElementById('outcallHotel').value = '';
+        document.getElementById('outcallHome').value = '';
+      }
     }
-  }
 
-  function backToStep0() {
-    document.getElementById('step1').style.display = 'none';
-    document.getElementById('step0').style.display = 'block';
-  }
+    function backToStep0() {
+      document.getElementById('step1').style.display = 'none';
+      document.getElementById('step0').style.display = 'block';
+      updateStepper(0);
+    }
 
-  function backToStep1() { 
-    document.getElementById('step2').style.display = 'none'; 
-    document.getElementById('step1').style.display = 'block'; 
-  }
-  
-  function backToStep2() { 
-    document.getElementById('step3').style.display = 'none'; 
-    document.getElementById('step2').style.display = 'block'; 
-  }
-
-  function closeTab() {
-    window.open('about:blank', '_self').close();
-    window.close();
-    setTimeout(function() {
-      alert('ブラウザの仕様により自動で閉じられませんでした。\n恐れ入りますが、手動でタブを閉じてください。');
-    }, 500);
-  }
-
-  document.getElementById('submitBtn').onclick = async () => {
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const tel = document.getElementById('tel').value.trim();
-    const course = document.getElementById('course').value;
-    const remarks = document.getElementById('remarks').value.trim();
-    const privacyAgree = document.getElementById('privacyAgree').checked;
+    function backToStep1() { 
+      document.getElementById('step2').style.display = 'none'; 
+      document.getElementById('step1').style.display = 'block';
+      updateStepper(1); 
+    }
     
-    if(!name || !email || !tel) { 
-      alert("お名前、メールアドレス、電話番号をすべて入力してください。"); 
-      return; 
+    function backToStep2() { 
+      document.getElementById('step3').style.display = 'none'; 
+      document.getElementById('step2').style.display = 'block';
+      updateStepper(2);
+      renderTime();
     }
 
-    let outcallDest = "";
-    if (course.startsWith('出張')) {
-      const hotel = document.getElementById('outcallHotel').value.trim();
-      const home = document.getElementById('outcallHome').value.trim();
-      if (!hotel && !home) {
-        alert("出張コースの場合は、「ホテルの場合」または「ご自宅の場合（住所・最寄り駅）」のいずれかを必ずご入力ください。");
+    function closeTab() {
+      window.open('about:blank', '_self').close();
+      window.close();
+      setTimeout(function() {
+        alert('ブラウザの仕様により自動で閉じられませんでした。\n恐れ入りますが、手動でタブを閉じてください。');
+      }, 500);
+    }
+
+    document.getElementById('submitBtn').onclick = async () => {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const tel = document.getElementById('tel').value.trim();
+      const course = document.getElementById('course').value;
+      const remarks = document.getElementById('remarks').value.trim();
+      const privacyAgree = document.getElementById('privacyAgree').checked;
+
+      // 送信直前にも出勤時間内・重複チェックを実行
+      const selStartMin = timeStrToMinutes(selTime);
+      if (selStartMin === null || !isSlotAvailableForCourse(selDate, selStartMin, course)) {
+        alert("ご選択いただいたコースの終了予定時刻が出勤時間外、または他のご予約と重複しています。時間選択画面に戻ります。");
+        backToStep2();
         return;
       }
-      if (hotel && home) {
-        outcallDest = `ホテル: ${hotel} / ご自宅: ${home}`;
-      } else if (hotel) {
-        outcallDest = `ホテル: ${hotel}`;
-      } else {
-        outcallDest = `ご自宅: ${home}`;
+      
+      if(!name || !email || !tel) { 
+        alert("お名前、メールアドレス、電話番号をすべて入力してください。"); 
+        return; 
       }
-    }
 
-    if(!privacyAgree) {
-      alert("ご予約には「個人情報の取り扱いについて」への同意が必要です。");
-      return;
-    }
-    
-    const btn = document.getElementById('submitBtn'); 
-    btn.disabled = true; 
-    showProgressLoading("予約リクエストを送信中...");
-    
-    try {
-      await postApi('saveReservation', {
-        course: course,
-        datetime: selDate + ' ' + selTime,
-        name: name,
-        email: email,
-        tel: tel,
-        therapist: selTherapist,
-        outcall: outcallDest,
-        remarks: remarks
+      let outcallDest = "";
+      if (course.startsWith('出張')) {
+        const hotel = document.getElementById('outcallHotel').value.trim();
+        const home = document.getElementById('outcallHome').value.trim();
+        if (!hotel && !home) {
+          alert("出張コースの場合は、「ホテルの場合」または「ご自宅の場合（住所・最寄り駅）」のいずれかを必ずご入力ください。");
+          return;
+        }
+        if (hotel && home) {
+          outcallDest = `ホテル: ${hotel} / ご自宅: ${home}`;
+        } else if (hotel) {
+          outcallDest = `ホテル: ${hotel}`;
+        } else {
+          outcallDest = `ご自宅: ${home}`;
+        }
+      }
+
+      if(!privacyAgree) {
+        alert("ご予約には「個人情報の取り扱いについて」への同意が必要です。");
+        return;
+      }
+      
+      const btn = document.getElementById('submitBtn'); 
+      btn.disabled = true; 
+      showProgressLoading("予約リクエストを送信中...");
+      
+      try {
+        const submitDatetime = buildSlotDateTimeStr(selDate, selStartMin);
+        await postApi('saveReservation', {
+          course: course,
+          datetime: submitDatetime,
+          name: name,
+          email: email,
+          tel: tel,
+          therapist: selTherapist,
+          outcall: outcallDest,
+          remarks: remarks
+        });
+
+        hideProgressLoading();
+        document.getElementById('app').innerHTML = `
+          <div style="text-align:center; padding: 40px 0;">
+            <h2 style="border:none; color:#3b3530; font-size: 1.4rem;">予約リクエストありがとうございます</h2>
+            <p style="font-size:1rem; color:#555; margin-bottom:30px;">ご入力いただいたメールアドレス（<strong>${email}</strong>）へ確認メールをお送りしました。</p>
+            <a href="index.html" style="display:inline-block; padding:12px 25px; background-color:#b39b7d; color:#fff; text-decoration:none; border-radius:30px; font-weight:500; margin-right:8px;">トップへ戻る</a>
+            <a href="javascript:void(0);" onclick="closeTab();" style="display:inline-block; padding:12px 25px; background-color:#888; color:#fff; text-decoration:none; border-radius:30px; font-weight:500;">画面を閉じる</a>
+          </div>
+        `;
+      } catch (err) {
+        hideProgressLoading();
+        alert("送信に失敗しました: " + err.message);
+        btn.disabled = false;
+        btn.innerText = "予約を送信する";
+      }
+    };
+  </script>
+  <script>
+    (function() {
+      // サイドバーの現在地ハイライト
+      const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('.sidebar-menu a').forEach(link => {
+        const hrefFile = (link.getAttribute('href') || '').split('/').pop();
+        if (hrefFile && hrefFile === currentPath) {
+          link.classList.add('is-current');
+        }
       });
+    })();
+  </script>
 
-      hideProgressLoading();
-      document.getElementById('app').innerHTML = `
-        <div style="text-align:center; padding: 40px 0;">
-          <h2 style="border:none; color:#3b3530; font-size: 1.4rem;">予約リクエストありがとうございます</h2>
-          <p style="font-size:1rem; color:#555; margin-bottom:30px;">ご入力いただいたメールアドレス（<strong>${email}</strong>）へ確認メールをお送りしました。</p>
-          <a href="index.html" style="display:inline-block; padding:12px 25px; background-color:#b39b7d; color:#fff; text-decoration:none; border-radius:30px; font-weight:500; margin-right:8px;">トップへ戻る</a>
-          <a href="javascript:void(0);" onclick="closeTab();" style="display:inline-block; padding:12px 25px; background-color:#888; color:#fff; text-decoration:none; border-radius:30px; font-weight:500;">画面を閉じる</a>
-        </div>
-      `;
-    } catch (err) {
-      hideProgressLoading();
-      alert("送信に失敗しました: " + err.message);
-      btn.disabled = false;
-      btn.innerText = "予約を送信する";
-    }
-  };
-</script>
 </body>
 </html>
